@@ -61,7 +61,7 @@ function Account() {
         <Button variant="ghost" size="sm" onClick={() => setOpen(true)}>
           Sign in
         </Button>
-        <SignInDialog open={open} onClose={() => setOpen(false)} onDone={() => setOpen(false)} reason="Sign in to keep your books and come back to them on any device." />
+        <SignInDialog open={open} onClose={() => setOpen(false)} onDone={() => setOpen(false)} title="Sign in to Quire" reason="Keep your books in one place and open them on any device." note="New here? The same buttons create a free account." />
       </>
     )
   }

@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom'
 import { useEffect, useId, type ButtonHTMLAttributes, type ReactNode } from 'react'
 import {
   IconAlertTriangle,
@@ -157,19 +158,27 @@ export type RailStage = {
   title: string
   detail?: string
   state: 'pending' | 'active' | 'done' | 'error'
+  onClick?: () => void
+  current?: boolean
 }
 
 export function BuildRail({ stages }: { stages: RailStage[] }) {
   return (
     <ol className="rail">
       {stages.map((stage) => (
-        <li key={stage.title} className={`rail__item rail__item--${stage.state}`}>
+        <li key={stage.title} className={`rail__item rail__item--${stage.state} ${stage.current ? 'rail__item--current' : ''}`}>
           <span className="rail__mark" aria-hidden>
             {stage.state === 'done' && <IconCheck size={14} stroke={2.5} />}
             {stage.state === 'error' && <IconExclamationCircle size={14} />}
           </span>
           <div>
-            <div className="rail__title">{stage.title}</div>
+            {stage.onClick ? (
+              <button type="button" className="rail__title rail__link" aria-current={stage.current || undefined} onClick={stage.onClick}>
+                {stage.title}
+              </button>
+            ) : (
+              <div className="rail__title">{stage.title}</div>
+            )}
             {stage.detail && <div className="rail__detail">{stage.detail}</div>}
           </div>
         </li>
@@ -254,7 +263,7 @@ export function Dialog({ open, onClose, title, children }: DialogProps) {
     return () => window.removeEventListener('keydown', onKey)
   }, [open, onClose])
   if (!open) return null
-  return (
+  return createPortal(
     <div className="dialog-backdrop" onClick={onClose}>
       <div className="dialog" role="dialog" aria-modal="true" aria-labelledby={id} onClick={(e) => e.stopPropagation()}>
         <h2 id={id} className="t-h2" style={{ marginBottom: 'var(--space-3)' }}>
@@ -262,7 +271,8 @@ export function Dialog({ open, onClose, title, children }: DialogProps) {
         </h2>
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
 

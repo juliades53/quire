@@ -3,7 +3,7 @@ import { IconBrandGoogle, IconMail } from '@tabler/icons-react'
 import { Button, Dialog, Field } from './ui'
 import { useDraft } from '../state/draft'
 
-export function SignInDialog({ open, onClose, onDone, reason }: { open: boolean; onClose: () => void; onDone: () => void; reason: string }) {
+export function SignInDialog({ open, onClose, onDone, reason, title = 'Keep your book', note = 'Free, no card needed. Your book is saved and nothing will be lost.' }: { open: boolean; onClose: () => void; onDone: () => void; reason: string; title?: string; note?: string }) {
   const { update } = useDraft()
   const [mode, setMode] = useState<'choose' | 'email' | 'sent'>('choose')
   const [email, setEmail] = useState('')
@@ -34,7 +34,7 @@ export function SignInDialog({ open, onClose, onDone, reason }: { open: boolean;
   }
 
   return (
-    <Dialog open={open} onClose={onClose} title={mode === 'sent' ? 'Check your inbox' : 'Keep your book'}>
+    <Dialog open={open} onClose={onClose} title={mode === 'sent' ? 'Check your inbox' : title}>
       {mode === 'choose' && (
         <div>
           <p className="t-secondary">{reason}</p>
@@ -46,7 +46,7 @@ export function SignInDialog({ open, onClose, onDone, reason }: { open: boolean;
               Email me a sign-in link
             </Button>
           </div>
-          <p className="signin__note">Free, no card needed. Your book is saved and nothing will be lost.</p>
+          {note && <p className="signin__note">{note}</p>}
         </div>
       )}
       {mode === 'email' && (

@@ -110,6 +110,8 @@ function Builder() {
   const progress = done ? 100 : Math.min(99, Math.round(((step >= 2 ? 8 : step * 4) + (writtenWords / allWords) * 84 + (phase.kind === 'bind' ? 6 : 0))))
   const secondsLeft = Math.max(3, Math.round(((allWords - writtenWords) / WORDS_PER_TICK) * (TICK / 1000) + 2))
 
+  const shownIndex = viewing !== null ? viewing : currentChapter >= 0 ? currentChapter : done ? 0 : -1
+
   const stages: RailStage[] = [
     { title: 'Reading your brief', detail: `For ${draft.audience.toLowerCase()} · ${draft.tones.join(' and ').toLowerCase() || 'neutral'} voice`, state: step > 0 ? 'done' : 'active' },
     { title: 'Designing the cover', detail: step > 1 ? `${book.theme.name}, ${draft.direction === 'motif' ? 'illustrated' : draft.direction === 'type' ? 'bold type' : 'classic cloth'}` : 'Palette and drawing from your topic', state: step > 1 ? 'done' : step === 1 ? 'active' : 'pending' },
@@ -123,7 +125,14 @@ function Builder() {
             : state === 'error'
               ? 'Hit a snag. Retrying, the rest is safe'
               : undefined
-      return { title: `${i + 1}. ${c.item.title}`, detail, state }
+      const readable = state === 'done' || (done && i === 0)
+      return {
+        title: `${i + 1}. ${c.item.title}`,
+        detail,
+        state,
+        current: shownIndex === i,
+        onClick: readable ? () => setViewing(done ? i : viewing === i ? null : i) : state === 'active' && viewing !== null ? () => setViewing(null) : undefined,
+      }
     }),
     { title: 'Binding the book', detail: done ? 'Contents, page numbers, last page' : undefined, state: done ? 'done' : phase.kind === 'bind' ? 'active' : 'pending' },
   ]
@@ -188,7 +197,6 @@ function Builder() {
                   <Button variant="primary" size="lg" iconRight={<IconArrowRight size={18} />} onClick={() => navigate('/book')}>
                     Review your book
                   </Button>
-                  <span className="hint">Next: read it through and rewrite anything you want.</span>
                 </div>
               )}
             </div>
@@ -207,19 +215,12 @@ function Builder() {
                   <p className="t-muted">Chapters appear here as they are written.</p>
                 </div>
               )}
-              {(currentChapter > 0 || done) && (
-                <div className="build__ready">
-                  <span className="t-small t-muted">Ready to read:</span>
-                  {chapters.slice(0, done ? chapters.length : currentChapter).map((c) => (
-                    <button key={c.item.id} type="button" className={`mini-chip ${viewing === c.index ? 'mini-chip--on' : ''}`} onClick={() => setViewing(viewing === c.index ? null : c.index)}>
-                      {c.index + 1}. {c.item.title}
-                    </button>
-                  ))}
-                  {viewing !== null && !done && (
-                    <button type="button" className="mini-chip mini-chip--live" onClick={() => setViewing(null)}>
-                      Back to live
-                    </button>
-                  )}
+              {viewing !== null && !done && (
+                <div className="build__viewing">
+                  <span className="t-small t-secondary">You're reading chapter {viewing + 1}. Writing continues in the background.</span>
+                  <Button size="sm" variant="secondary" onClick={() => setViewing(null)}>
+                    Back to live writing
+                  </Button>
                 </div>
               )}
             </div>

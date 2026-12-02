@@ -65,7 +65,7 @@ function TitleForm() {
             label="Author"
             value={draft.author}
             maxLength={40}
-            placeholder={book.sampleAuthor}
+            placeholder="Your name or pen name"
             onChange={(v) => {
               update({ author: v })
               if (errors.author) setErrors({ ...errors, author: undefined })
@@ -82,7 +82,7 @@ function TitleForm() {
               return (
                 <button key={d.id} type="button" role="radio" aria-checked={selected} className={`cover-option ${selected ? 'cover-option--on' : ''}`} onClick={() => update({ direction: d.id })}>
                   <span className="cover-option__art">
-                    <Cover title={draft.title || 'Untitled'} subtitle={draft.subtitle} author={draft.author || book.sampleAuthor} theme={book.theme} direction={d.id} width="100%" />
+                    <Cover title={draft.title || 'Untitled'} subtitle={draft.subtitle} author={draft.author || 'Your name'} theme={book.theme} direction={d.id} width="100%" />
                   </span>
                   <span className="cover-option__name">
                     {selected && <IconCheck size={16} stroke={2.5} aria-hidden />}

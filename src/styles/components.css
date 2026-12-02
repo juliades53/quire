@@ -566,3 +566,21 @@ textarea.field__control {
   color: var(--ink-3);
   text-align: center;
 }
+
+.rail__link {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  text-underline-offset: 3px;
+}
+
+.rail__link:hover {
+  text-decoration: underline;
+}
+
+.rail__item.rail__item--current .rail__title {
+  color: var(--accent);
+}

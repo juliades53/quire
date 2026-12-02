@@ -102,6 +102,8 @@ function ReviewBook() {
 
   const pages: View[] = [{ kind: 'cover' }, ...chapters.map((_, index) => ({ kind: 'chapter' as const, index })), { kind: 'end' }]
   const pageIndex = pages.findIndex((p) => p.kind === view.kind && (p.kind !== 'chapter' || (view.kind === 'chapter' && p.index === view.index)))
+  const nextPage = pages[pageIndex + 1]
+  const nextTitle = !nextPage ? '' : nextPage.kind === 'chapter' ? `${nextPage.index + 1}. ${chapters[nextPage.index].item.title}` : nextPage.kind === 'end' ? 'The last page' : 'Cover'
   const go = (d: number) => {
     const next = pages[pageIndex + d]
     if (next) {
@@ -160,6 +162,17 @@ function ReviewBook() {
         </nav>
 
         <div className="review__pages">
+          <div className="review__pager">
+            <Button variant="ghost" size="sm" iconLeft={<IconArrowLeft size={16} />} disabled={pageIndex <= 0} onClick={() => go(-1)}>
+              Previous
+            </Button>
+            <span className="t-small t-muted">
+              Page {pageIndex + 1} of {pages.length}
+            </span>
+            <Button variant="ghost" size="sm" iconRight={<IconArrowRight size={16} />} disabled={pageIndex >= pages.length - 1} onClick={() => go(1)}>
+              Next
+            </Button>
+          </div>
           {view.kind === 'cover' && (
             <div className="review__cover">
               <button type="button" className={`review__cover-btn ${sel?.kind === 'cover' ? 'is-selected' : ''}`} onClick={() => setSel({ kind: 'cover' })} aria-label="Edit cover">
@@ -270,17 +283,13 @@ function ReviewBook() {
             </article>
           )}
 
-          <div className="review__pager">
-            <Button variant="ghost" iconLeft={<IconArrowLeft size={16} />} disabled={pageIndex <= 0} onClick={() => go(-1)}>
-              Previous
-            </Button>
-            <span className="t-small t-muted">
-              {pageIndex + 1} / {pages.length}
-            </span>
-            <Button variant="ghost" iconRight={<IconArrowRight size={16} />} disabled={pageIndex >= pages.length - 1} onClick={() => go(1)}>
-              Next
-            </Button>
-          </div>
+          {pageIndex < pages.length - 1 && (
+            <button type="button" className="review__next" onClick={() => go(1)}>
+              <span className="t-small t-muted">Next</span>
+              <span className="review__next-title">{nextTitle}</span>
+              <IconArrowRight size={18} aria-hidden />
+            </button>
+          )}
         </div>
 
         <aside className="review__panel">
@@ -369,7 +378,7 @@ function ReviewBook() {
               <div className="stack-3">
                 <IconMoodSmile size={22} style={{ color: 'var(--accent)' }} aria-hidden />
                 <div className="t-h3">Make it yours</div>
-                <p className="t-small t-secondary">Click any part of a chapter to edit it yourself or let AI rewrite it. Click the cover to change its style.</p>
+                <p className="t-small t-secondary">Click a section to change it: edit the text yourself or let AI rewrite it. Click the cover to change its style.</p>
                 <p className="t-small t-secondary">Every change can be compared and undone. Nothing is lost.</p>
               </div>
             </Card>

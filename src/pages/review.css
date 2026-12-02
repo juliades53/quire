@@ -199,6 +199,32 @@
   align-items: center;
   width: 100%;
   max-width: 660px;
+  margin-bottom: var(--space-3);
+}
+
+.review__next {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 660px;
+  margin-top: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--paper-raised);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.review__next:hover {
+  border-color: var(--ink-3);
+}
+
+.review__next-title {
+  flex: 1;
+  font-weight: 600;
 }
 
 .review__panel {
