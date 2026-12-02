@@ -556,7 +556,7 @@
   position: absolute;
   right: 0;
   top: calc(100% + 10px);
-  width: 320px;
+  width: 340px;
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
@@ -576,4 +576,17 @@
   gap: 6px;
   font-size: var(--text-sm);
   color: var(--ink-2);
+}
+
+.proto__links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rule);
+  font-size: var(--text-sm);
+}
+
+.proto__links a {
+  color: var(--ink);
 }

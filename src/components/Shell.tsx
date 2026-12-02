@@ -79,7 +79,8 @@ function PrototypeNote() {
       </button>
       {open && (
         <div className="proto__panel" role="dialog" aria-label="About this prototype">
-          <div className="t-h3">What is simulated</div>
+          <div className="t-h3">About this prototype</div>
+          <p className="t-small t-secondary">Made by Julia Kryshyna for the Contrast UX design task. What is simulated:</p>
           <ul>
             <li>AI writing: three sample books, matched to your idea. Some chapters are summaries.</li>
             <li>Sign-in and publishing: no real account or server.</li>
@@ -87,6 +88,18 @@ function PrototypeNote() {
             <li>On the writing screen, Skip the wait jumps to the end.</li>
           </ul>
           <p className="t-small t-secondary">PDF, EPUB and the cover image are real files.</p>
+          <div className="proto__links">
+            <a href="https://github.com/juliades53/quire#how-i-worked-with-ai" target="_blank" rel="noreferrer">
+              Process and AI
+            </a>
+            <a href="https://github.com/juliades53/quire/blob/main/docs/research.md" target="_blank" rel="noreferrer">
+              Research
+            </a>
+            <a href="#/design-system">Design system</a>
+            <a href="https://github.com/juliades53/quire" target="_blank" rel="noreferrer">
+              Code
+            </a>
+          </div>
         </div>
       )}
     </div>
