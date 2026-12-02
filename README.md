@@ -26,8 +26,8 @@ AI output is simulated with three prepared sample books. Your topic is matched t
 
 ## Design decisions
 
-- **Paper, not screen.** Warm paper and warm ink, one oxblood accent for the next step and progress.
-- **The tool is sans, the book is serif.** Instrument Sans runs the interface; Source Serif 4 appears only inside the book and on covers, so it is always clear what is the tool and what is the result.
+- **Paper, not screen.** Warm paper and warm ink, one blue-ink accent (like an editor's pen) for the next step and progress. Covers bring their own colour.
+- **The tool is sans, the book is serif.** Schibsted Grotesk runs the interface; Newsreader sets the book, the covers, the page titles and the wordmark, so the product feels like a publisher, not a dashboard.
 - **Covers are designed, not pasted.** No stock or AI images on covers: research showed generated art dropped into a layout is what makes AI books look cheap.
 
 ## Run locally
