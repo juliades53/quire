@@ -144,6 +144,7 @@
 }
 
 .build__page {
+  position: relative;
   max-width: none;
   height: 620px;
   overflow-y: auto;
@@ -260,4 +261,10 @@
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-md);
   background: var(--paper-sunken);
+}
+
+.build__chapter + .build__chapter {
+  margin-top: var(--space-8);
+  padding-top: var(--space-7);
+  border-top: 1px solid var(--rule);
 }

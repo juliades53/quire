@@ -98,9 +98,27 @@ function Builder() {
     }
   }, [failed])
 
+  const [reading, setReading] = useState(0)
+
   useEffect(() => {
+    if (phases[step].kind === 'done') return
     if (viewing === null && pageRef.current) pageRef.current.scrollTop = pageRef.current.scrollHeight
-  }, [words, viewing])
+  }, [words, viewing, step, phases])
+
+  const jumpTo = (i: number) => {
+    const page = pageRef.current
+    const el = page?.querySelector<HTMLElement>(`[data-chapter="${i}"]`)
+    if (page && el) page.scrollTo({ top: i === 0 ? 0 : el.offsetTop + 1, behavior: 'smooth' })
+  }
+
+  const onPageScroll = () => {
+    const page = pageRef.current
+    if (!page || phases[step].kind !== 'done') return
+    const marks = Array.from(page.querySelectorAll<HTMLElement>('[data-chapter]'))
+    let current = 0
+    for (const m of marks) if (m.offsetTop - 80 <= page.scrollTop) current = Number(m.dataset.chapter)
+    setReading(current)
+  }
 
   const currentChapter = phase.kind === 'chapter' ? phase.index : -1
   const done = phase.kind === 'done'
@@ -109,7 +127,7 @@ function Builder() {
   const progress = done ? 100 : Math.min(99, Math.round(((step >= 2 ? 8 : step * 4) + (writtenWords / allWords) * 84 + (phase.kind === 'bind' ? 6 : 0))))
   const secondsLeft = Math.max(3, Math.round(((allWords - writtenWords) / WORDS_PER_TICK) * (TICK / 1000) + 2))
 
-  const shownIndex = viewing !== null ? viewing : currentChapter >= 0 ? currentChapter : done ? 0 : -1
+  const shownIndex = done ? reading : viewing !== null ? viewing : currentChapter >= 0 ? currentChapter : -1
 
   const stages: RailStage[] = [
     { title: 'Reading your brief', detail: `For ${draft.audience.toLowerCase()} · ${draft.tones.join(' and ').toLowerCase() || 'neutral'} voice`, state: step > 0 ? 'done' : 'active' },
@@ -130,7 +148,7 @@ function Builder() {
         detail,
         state,
         current: shownIndex === i,
-        onClick: readable ? () => setViewing(done ? i : viewing === i ? null : i) : state === 'active' && viewing !== null ? () => setViewing(null) : undefined,
+        onClick: done ? () => jumpTo(i) : readable ? () => setViewing(viewing === i ? null : i) : state === 'active' && viewing !== null ? () => setViewing(null) : undefined,
       }
     }),
     { title: 'Binding the book', detail: done ? 'Contents, page numbers, last page' : undefined, state: done ? 'done' : phase.kind === 'bind' ? 'active' : 'pending' },
@@ -204,7 +222,19 @@ function Builder() {
             </div>
 
             <div className="build__page-wrap">
-              {shown ? (
+              {done ? (
+                <div className="book-page build__page" ref={pageRef} onScroll={onPageScroll}>
+                  {chapters.map((c) => (
+                    <section key={c.item.id} className="build__chapter" data-chapter={c.index}>
+                      <div className="t-eyebrow book-page__eyebrow">Chapter {c.index + 1}</div>
+                      <h2 className="book-page__title">{c.item.title}</h2>
+                      <div className="book-page__body">
+                        <StreamingSections sections={c.sections} words={Infinity} />
+                      </div>
+                    </section>
+                  ))}
+                </div>
+              ) : shown ? (
                 <div className="book-page build__page" ref={pageRef}>
                   <div className="t-eyebrow book-page__eyebrow">Chapter {shown.index + 1}</div>
                   <h2 className="book-page__title">{shown.item.title}</h2>
