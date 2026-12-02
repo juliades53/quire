@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { IconArrowRight, IconCoin, IconHeart, IconMail, IconPlus } from '@tabler/icons-react'
+import { IconArrowRight, IconPlus } from '@tabler/icons-react'
 import { ActionBar, PageHead, Shell } from '../components/Shell'
 import { Button, Chip, Field } from '../components/ui'
 import { books, checkIdea, defaultOutline, toneOptions } from '../data/books'
@@ -8,8 +8,6 @@ import type { Purpose } from '../data/types'
 import { useDraft } from '../state/draft'
 import { purposeInfo } from '../data/purpose'
 import { RequireDraft } from './guards'
-
-const purposeIcons = { list: IconMail, sell: IconCoin, self: IconHeart }
 
 const angleExamples = {
   morning: 'I lost 40 minutes every morning to my phone until I started leaving it in the kitchen.',
@@ -116,11 +114,9 @@ function BriefForm() {
             <div className="label">What is it for?</div>
             <div className="purpose-grid">
               {(Object.keys(purposeInfo) as Purpose[]).map((p) => {
-                const Icon = purposeIcons[p]
                 const on = draft.purpose === p
                 return (
                   <button key={p} type="button" className={`purpose ${on ? 'purpose--on' : ''}`} aria-pressed={on} onClick={() => setPurpose(p)}>
-                    <Icon size={18} aria-hidden />
                     <span className="purpose__label">{purposeInfo[p].label}</span>
                     <span className="purpose__note">{purposeInfo[p].short}</span>
                   </button>
