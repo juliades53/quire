@@ -203,7 +203,91 @@
 
 .review__panel {
   position: sticky;
-  top: 96px;
+  top: 88px;
+  max-height: calc(100vh - 88px - 96px);
+  overflow-y: auto;
+  padding-bottom: var(--space-4);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.panel__status {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--success-tint);
+  color: var(--success);
+}
+
+.panel__status .t-small {
+  color: var(--success);
+}
+
+.panel__block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--paper-raised);
+}
+
+.intent-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.instruction {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.instruction .field__control {
+  flex: 1;
+  min-width: 0;
+}
+
+.sec__editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2) 0 var(--space-3);
+  cursor: auto;
+}
+
+.sec__textarea {
+  width: 100%;
+  border: 1px solid var(--ink-2);
+  border-radius: var(--radius-md);
+  background: var(--page);
+  padding: var(--space-3) var(--space-4);
+  font-family: var(--font-book);
+  font-size: 17px;
+  line-height: var(--leading-book);
+  color: var(--ink);
+  resize: none;
+  overflow: hidden;
+  box-shadow: 0 0 0 3px rgba(31, 27, 22, 0.08);
+}
+
+.sec__textarea:focus {
+  outline: none;
+}
+
+.sec__editor-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-ui);
 }
 
 .intent-list {
@@ -214,9 +298,9 @@
 
 .intent {
   display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  padding: var(--space-3);
+  align-items: center;
+  gap: var(--space-2);
+  padding: 10px var(--space-3);
   border: 1px solid var(--rule);
   border-radius: var(--radius-md);
   background: var(--page);
@@ -242,7 +326,7 @@
 
 .intent__label {
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink);
 }
 

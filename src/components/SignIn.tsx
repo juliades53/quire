@@ -36,17 +36,17 @@ export function SignInDialog({ open, onClose, onDone, reason }: { open: boolean;
   return (
     <Dialog open={open} onClose={onClose} title={mode === 'sent' ? 'Check your inbox' : 'Keep your book'}>
       {mode === 'choose' && (
-        <div className="stack-5">
-          <p className="t-secondary">{reason} Your book is already saved, nothing will be lost.</p>
-          <div className="stack-3">
-            <Button variant="primary" size="lg" loading={busy} iconLeft={<IconBrandGoogle size={18} />} onClick={google}>
+        <div>
+          <p className="t-secondary">{reason}</p>
+          <div className="signin__buttons">
+            <Button variant="secondary" size="lg" loading={busy} iconLeft={<IconBrandGoogle size={18} />} onClick={google}>
               Continue with Google
             </Button>
-            <Button size="lg" iconLeft={<IconMail size={18} />} onClick={() => setMode('email')}>
+            <Button variant="secondary" size="lg" iconLeft={<IconMail size={18} />} onClick={() => setMode('email')}>
               Email me a sign-in link
             </Button>
           </div>
-          <p className="hint">Free. No card needed. Prototype: no real account is created.</p>
+          <p className="signin__note">Free, no card needed. Your book is saved and nothing will be lost.</p>
         </div>
       )}
       {mode === 'email' && (

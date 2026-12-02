@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState, type TextareaHTMLAttributes } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { IconArrowLeft, IconGripVertical, IconPlus, IconSparkles, IconX } from '@tabler/icons-react'
 import { ActionBar, PageHead, Shell } from '../components/Shell'
@@ -109,10 +109,10 @@ function OutlineEditor() {
                   move(from, i)
                 }}
               >
-                <span className="outline__grip" title="Drag to reorder" aria-hidden>
-                  <IconGripVertical size={16} />
+                <span className="outline__handle" title="Drag to reorder">
+                  <span className="outline__num">{i + 1}</span>
+                  <IconGripVertical size={16} className="outline__grip" aria-hidden />
                 </span>
-                <span className="outline__num">{i + 1}</span>
                 <div className="outline__fields">
                   <input
                     className="outline__title"
@@ -132,7 +132,7 @@ function OutlineEditor() {
                       }
                     }}
                   />
-                  <input
+                  <AutoTextarea
                     className="outline__summary"
                     value={item.summary}
                     placeholder="What it covers (optional)"
@@ -187,4 +187,15 @@ function OutlineEditor() {
       </ActionBar>
     </Shell>
   )
+}
+
+function AutoTextarea(props: TextareaHTMLAttributes<HTMLTextAreaElement>) {
+  const ref = useRef<HTMLTextAreaElement>(null)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    el.style.height = '0px'
+    el.style.height = `${el.scrollHeight}px`
+  }, [props.value])
+  return <textarea ref={ref} rows={1} {...props} />
 }

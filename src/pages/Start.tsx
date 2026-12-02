@@ -44,7 +44,7 @@ export default function Start() {
   }
 
   return (
-    <Shell wide>
+    <Shell wide home>
       <section className="hero">
         <div className="hero__text">
           <h1 className="t-display hero__title">Turn an idea into a book</h1>

@@ -14,12 +14,12 @@ import {
   IconUser,
 } from '@tabler/icons-react'
 import { ActionBar, Shell } from '../components/Shell'
-import { Button, Card, Field, Message } from '../components/ui'
+import { Button, Card, Field } from '../components/ui'
 import { Cover, coverDirections } from '../components/Cover'
 import { BlockView } from '../components/BookBlocks'
 import { books } from '../data/books'
 import { buildBook, closingLine, intentFromText, previousBlocks, rewriteSection } from '../data/assemble'
-import type { RewriteIntent, Section } from '../data/types'
+import type { Block, RewriteIntent, Section } from '../data/types'
 import { useDraft } from '../state/draft'
 import { RequireDraft } from './guards'
 import './review.css'
@@ -30,11 +30,35 @@ type Selection = { kind: 'cover' } | { kind: 'section'; chapter: number; id: str
 const intents: { id: RewriteIntent; label: string; note: string; icon: typeof IconCut }[] = [
   { id: 'shorter', label: 'Shorter', note: 'Same point, fewer words', icon: IconCut },
   { id: 'simpler', label: 'Simpler', note: 'Plain words, short sentences', icon: IconFeather },
-  { id: 'example', label: 'Add an example', note: 'A real moment readers recognise', icon: IconBulb },
+  { id: 'example', label: 'Add example', note: 'A real moment readers recognise', icon: IconBulb },
   { id: 'personal', label: 'More like me', note: 'Uses your angle and first person', icon: IconUser },
 ]
 
 const intentLabel: Record<RewriteIntent, string> = { shorter: 'Shorter', simpler: 'Simpler', example: 'Example added', personal: 'More like you' }
+
+function blocksToText(blocks: Block[]) {
+  return blocks
+    .map((b) => {
+      if (b.type === 'list') return b.items.map((i) => `- ${i}`).join('\n')
+      if (b.type === 'tip') return `${b.title}: ${b.text}`
+      if (b.type === 'quote') return `> ${b.text}`
+      return b.text
+    })
+    .join('\n\n')
+}
+
+function textToBlocks(text: string): Block[] {
+  return text
+    .split(/\n\s*\n/)
+    .map((chunk) => chunk.trim())
+    .filter(Boolean)
+    .map((chunk): Block => {
+      const lines = chunk.split('\n').map((l) => l.trim())
+      if (lines.every((l) => l.startsWith('- '))) return { type: 'list', items: lines.map((l) => l.slice(2)) }
+      if (chunk.startsWith('> ')) return { type: 'quote', text: chunk.slice(2).replace(/\n/g, ' ') }
+      return { type: 'p', text: lines.join(' ') }
+    })
+}
 
 export default function Review() {
   return (
@@ -56,7 +80,25 @@ function ReviewBook() {
   const [compare, setCompare] = useState<string | null>(null)
   const [instruction, setInstruction] = useState('')
   const [instructionError, setInstructionError] = useState('')
-  const editedCount = Object.keys(draft.edits).length
+  const [editing, setEditing] = useState<string | null>(null)
+  const [editText, setEditText] = useState('')
+
+  const startEditing = (section: Section) => {
+    setCompare(null)
+    setEditing(section.id)
+    setEditText(blocksToText(section.blocks))
+  }
+
+  const saveEditing = (id: string) => {
+    const blocks = textToBlocks(editText)
+    if (!blocks.length) {
+      setEditing(null)
+      return
+    }
+    setSectionBlocks(id, blocks)
+    setLabels((l) => ({ ...l, [id]: 'Edited by you' }))
+    setEditing(null)
+  }
 
   const pages: View[] = [{ kind: 'cover' }, ...chapters.map((_, index) => ({ kind: 'chapter' as const, index })), { kind: 'end' }]
   const pageIndex = pages.findIndex((p) => p.kind === view.kind && (p.kind !== 'chapter' || (view.kind === 'chapter' && p.index === view.index)))
@@ -79,7 +121,7 @@ function ReviewBook() {
     setCompare(null)
     setTimeout(() => {
       setSectionBlocks(target.id, rewriteSection(draft, target, intent))
-      setLabels((l) => ({ ...l, [target.id]: note ? `“${note}”` : intentLabel[intent] }))
+      setLabels((l) => ({ ...l, [target.id]: note ? `Rewritten: “${note}”` : `Rewritten: ${intentLabel[intent].toLowerCase()}` }))
       setBusy(null)
     }, 1300)
   }
@@ -152,9 +194,9 @@ function ReviewBook() {
                         }
                       }}
                     >
-                      {edited && (
+                      {edited && editing !== s.id && (
                         <div className="sec__tag">
-                          <IconSparkles size={12} aria-hidden /> Rewritten{labels[s.id] ? ` · ${labels[s.id]}` : ''}
+                          <IconSparkles size={12} aria-hidden /> {labels[s.id] ?? 'Changed'}
                         </div>
                       )}
                       {s.heading && <h3>{s.heading}</h3>}
@@ -166,14 +208,45 @@ function ReviewBook() {
                           ))}
                         </div>
                       )}
-                      {busy === s.id ? (
+                      {editing === s.id ? (
+                        <div className="sec__editor" onClick={(e) => e.stopPropagation()}>
+                          <textarea
+                            className="sec__textarea"
+                            value={editText}
+                            autoFocus
+                            aria-label="Section text"
+                            onChange={(e) => {
+                              setEditText(e.target.value)
+                              e.target.style.height = 'auto'
+                              e.target.style.height = `${e.target.scrollHeight}px`
+                            }}
+                            ref={(el) => {
+                              if (el && !el.dataset.sized) {
+                                el.dataset.sized = '1'
+                                el.style.height = `${el.scrollHeight}px`
+                              }
+                            }}
+                          />
+                          <div className="sec__editor-bar">
+                            <span className="hint">Blank line = new paragraph. Start a line with &ldquo;- &rdquo; for a list.</span>
+                            <div className="row" style={{ gap: 'var(--space-2)' }}>
+                              <Button size="sm" variant="ghost" onClick={() => setEditing(null)}>
+                                Cancel
+                              </Button>
+                              <Button size="sm" variant="primary" onClick={() => saveEditing(s.id)}>
+                                Save
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      ) : busy === s.id ? (
                         <div className="sec__loading" aria-live="polite">
                           <span className="btn__spinner" aria-hidden /> Rewriting this section…
                         </div>
                       ) : (
                         s.blocks.map((b, i) => <BlockView key={i} block={b} />)
                       )}
-                      {!isSel && !busy && (
+                      {!isSel && !busy && editing !== s.id && (
                         <span className="sec__hint">
                           <IconPencil size={13} aria-hidden /> Edit
                         </span>
@@ -230,55 +303,67 @@ function ReviewBook() {
           )}
 
           {sel?.kind === 'section' && selectedSection && (
-            <Card>
-              <div className="stack-5">
-                <div>
-                  <div className="t-h3">Rewrite this section</div>
-                  <p className="t-small t-secondary" style={{ marginTop: 4 }}>
-                    {selectedSection.heading ?? 'Selected text'}. The rest of the chapter stays as it is.
-                  </p>
+            <div className="panel">
+              {draft.edits[selectedSection.id] && !busy && editing !== selectedSection.id && (
+                <div className="panel__status">
+                  <div className="t-small" style={{ fontWeight: 600 }}>
+                    <IconSparkles size={14} aria-hidden style={{ verticalAlign: -2 }} /> {labels[selectedSection.id] ?? 'Changed'}
+                  </div>
+                  <div className="row" style={{ gap: 'var(--space-2)' }}>
+                    <Button size="sm" iconLeft={<IconArrowsDiff size={14} />} onClick={() => setCompare(compare === selectedSection.id ? null : selectedSection.id)}>
+                      {compare === selectedSection.id ? 'Hide before' : 'Show before'}
+                    </Button>
+                    <Button size="sm" variant="ghost" iconLeft={<IconArrowBackUp size={14} />} onClick={() => { undoSection(selectedSection.id); setCompare(null) }}>
+                      Undo
+                    </Button>
+                  </div>
                 </div>
-                <div className="intent-list">
+              )}
+              <div className="panel__block">
+                <div className="t-h3">{selectedSection.heading ?? 'This section'}</div>
+                <Button iconLeft={<IconPencil size={16} />} disabled={Boolean(busy)} onClick={() => startEditing(selectedSection)}>
+                  Edit the text yourself
+                </Button>
+              </div>
+              <div className="panel__block">
+                <div className="t-small" style={{ fontWeight: 600 }}>Or let AI rewrite it</div>
+                <div className="intent-grid">
                   {intents.map((it) => {
                     const Icon = it.icon
-                    const needsAngle = it.id === 'personal' && !draft.angle.trim()
                     return (
-                      <button key={it.id} type="button" className="intent" disabled={Boolean(busy)} onClick={() => rewrite(it.id)}>
-                        <Icon size={18} aria-hidden />
-                        <span>
-                          <span className="intent__label">{it.label}</span>
-                          <span className="intent__note">{needsAngle ? 'Works best with your angle from the brief' : it.note}</span>
-                        </span>
+                      <button key={it.id} type="button" className="intent" title={it.note} disabled={Boolean(busy)} onClick={() => rewrite(it.id)}>
+                        <Icon size={16} aria-hidden />
+                        <span className="intent__label">{it.label}</span>
                       </button>
                     )
                   })}
                 </div>
-                <div className="stack-3">
-                  <Field label="Or say what to change" value={instruction} onChange={(v) => { setInstruction(v); if (instructionError) setInstructionError('') }} placeholder="Make it warmer and mention my kids" maxLength={140} error={instructionError} />
-                  <Button iconLeft={<IconSparkles size={16} />} disabled={Boolean(busy)} onClick={runInstruction}>
-                    Rewrite
+                <form
+                  className="instruction"
+                  onSubmit={(e) => {
+                    e.preventDefault()
+                    runInstruction()
+                  }}
+                >
+                  <input
+                    className="field__control"
+                    value={instruction}
+                    placeholder="Or say what to change…"
+                    aria-label="Say what to change"
+                    maxLength={140}
+                    onChange={(e) => {
+                      setInstruction(e.target.value)
+                      if (instructionError) setInstructionError('')
+                    }}
+                  />
+                  <Button type="submit" variant="primary" disabled={Boolean(busy)} aria-label="Rewrite">
+                    <IconArrowRight size={16} />
                   </Button>
-                </div>
-                {draft.edits[selectedSection.id] && !busy && (
-                  <>
-                    <hr className="divider" />
-                    <div className="stack-3">
-                      <div className="t-small" style={{ fontWeight: 500 }}>Not quite right?</div>
-                      <div className="row">
-                        <Button size="sm" iconLeft={<IconArrowsDiff size={14} />} onClick={() => setCompare(compare === selectedSection.id ? null : selectedSection.id)}>
-                          {compare === selectedSection.id ? 'Hide before' : 'Compare with before'}
-                        </Button>
-                        <Button size="sm" variant="ghost" iconLeft={<IconArrowBackUp size={14} />} onClick={() => { undoSection(selectedSection.id); setCompare(null) }}>
-                          Undo
-                        </Button>
-                      </div>
-                    </div>
-                  </>
-                )}
+                </form>
+                {instructionError && <p className="field__error t-small">{instructionError}</p>}
               </div>
-            </Card>
+            </div>
           )}
-
           {!sel && (
             <Card>
               <div className="stack-3">
@@ -290,13 +375,6 @@ function ReviewBook() {
             </Card>
           )}
 
-          {editedCount > 0 && (
-            <div style={{ marginTop: 'var(--space-4)' }}>
-              <Message tone="success">
-                {editedCount} {editedCount === 1 ? 'section' : 'sections'} rewritten. Saved in this browser.
-              </Message>
-            </div>
-          )}
         </aside>
       </div>
 
