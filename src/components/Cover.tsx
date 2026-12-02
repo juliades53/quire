@@ -34,26 +34,65 @@ const H = 900
 const SERIF = "'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif"
 const SANS = "'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif"
 
-function wrap(text: string, maxChars: number, maxLines = 4) {
+const SHORT = new Set(['a', 'an', 'the', 'of', 'to', 'in', 'on', 'for', 'and', 'or', 'at', 'by', 'with', 'from', 'your', 'my', 'our', '&', '—', '-'])
+
+function tokens(text: string) {
   const words = text.trim().split(/\s+/).filter(Boolean)
-  const lines: string[] = []
-  let line = ''
-  for (const word of words) {
-    const next = line ? `${line} ${word}` : word
-    if (next.length > maxChars && line) {
-      lines.push(line)
-      line = word
-    } else {
-      line = next
+  const out: string[] = []
+  let carry = ''
+  for (const [i, w] of words.entries()) {
+    const joined = carry ? `${carry} ${w}` : w
+    if (i > 0 && SHORT.has(w.toLowerCase())) carry = joined
+    else {
+      out.push(joined)
+      carry = ''
     }
   }
-  if (line) lines.push(line)
-  if (lines.length > maxLines) {
-    const head = lines.slice(0, maxLines - 1)
-    head.push(lines.slice(maxLines - 1).join(' '))
-    return head
+  if (carry) {
+    if (out.length) out[out.length - 1] = `${out[out.length - 1]} ${carry}`
+    else out.push(carry)
   }
-  return lines.length ? lines : ['Untitled']
+  return out
+}
+
+function greedyCount(toks: string[], maxChars: number) {
+  let count = 0
+  let len = -1
+  for (const t of toks) {
+    if (len >= 0 && len + 1 + t.length > maxChars) {
+      count++
+      len = t.length
+    } else len = len < 0 ? t.length : len + 1 + t.length
+  }
+  return count + (len >= 0 ? 1 : 0)
+}
+
+function balance(toks: string[], n: number) {
+  let best: string[] = []
+  let bestScore = Infinity
+  const walk = (start: number, left: number, acc: string[]) => {
+    if (left === 1) {
+      const lines = [...acc, toks.slice(start).join(' ')]
+      const lens = lines.map((l) => l.length)
+      const max = Math.max(...lens)
+      const score = max * 1000 + lens.reduce((sum, l) => sum + (max - l) ** 2, 0) + (lens[lens.length - 1] > lens[0] ? 1 : 0)
+      if (score < bestScore) {
+        bestScore = score
+        best = lines
+      }
+      return
+    }
+    for (let end = start + 1; end <= toks.length - left + 1; end++) walk(end, left - 1, [...acc, toks.slice(start, end).join(' ')])
+  }
+  walk(0, n, [])
+  return best
+}
+
+function wrap(text: string, maxChars: number, maxLines = 4) {
+  const toks = tokens(text)
+  if (!toks.length) return ['Untitled']
+  const n = Math.min(greedyCount(toks, maxChars), maxLines, toks.length)
+  return balance(toks, n)
 }
 
 function fitSize(lines: string[], box: number, max: number, ratio = 0.5) {

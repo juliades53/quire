@@ -157,7 +157,7 @@ function FinishBook() {
               <IconLink size={20} aria-hidden />
               <div>
                 <div className="t-h3">Share a reading link</div>
-                <p className="t-small t-secondary">A clean page anyone can read on phone or laptop. You can update the book later and the link stays the same.</p>
+                <p className="t-small t-secondary">A clean page anyone can read on a phone or laptop. Update the book any time, the link stays the same.</p>
               </div>
             </div>
             <div className="stack-5">

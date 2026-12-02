@@ -8,8 +8,12 @@ import './styles/base.css'
 import './styles/components.css'
 import './styles/layout.css'
 import App from './App.tsx'
+import { startTypography } from './data/typography'
 
-createRoot(document.getElementById('root')!).render(
+const root = document.getElementById('root')!
+startTypography(root)
+
+createRoot(root).render(
   <StrictMode>
     <App />
   </StrictMode>,
