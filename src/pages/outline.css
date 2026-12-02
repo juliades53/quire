@@ -1,0 +1,117 @@
+.outline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--rule);
+}
+
+.outline__item {
+  display: grid;
+  grid-template-columns: 20px 36px minmax(0, 1fr) auto;
+  gap: var(--space-3);
+  align-items: start;
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+  transition: background var(--dur-fast) var(--ease-out);
+}
+
+.outline__item:hover {
+  background: var(--paper-raised);
+}
+
+.outline__item--drag {
+  opacity: 0.5;
+}
+
+.outline__grip {
+  color: var(--ink-3);
+  cursor: grab;
+  padding-top: 6px;
+}
+
+.outline__num {
+  font-family: var(--font-book);
+  font-size: var(--text-lg);
+  color: var(--accent);
+  padding-top: 2px;
+}
+
+.outline__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.outline__title,
+.outline__summary {
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  padding: 4px 6px;
+  margin-left: -6px;
+}
+
+.outline__title {
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.outline__summary {
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+  resize: none;
+  line-height: 1.45;
+}
+
+.outline__title:hover,
+.outline__summary:hover {
+  border-color: var(--rule);
+}
+
+.outline__title:focus,
+.outline__summary:focus {
+  outline: none;
+  border-color: var(--ink-2);
+  background: var(--page);
+  box-shadow: 0 0 0 3px rgba(31, 27, 22, 0.08);
+}
+
+.outline__tools {
+  display: flex;
+  gap: 2px;
+  opacity: 0.35;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.outline__item:hover .outline__tools,
+.outline__item:focus-within .outline__tools {
+  opacity: 1;
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background: var(--paper-sunken);
+  color: var(--ink);
+}
+
+.icon-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+  background: transparent;
+}

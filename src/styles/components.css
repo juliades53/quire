@@ -118,8 +118,8 @@
 
 .field__control:focus {
   outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-tint);
+  border-color: var(--ink-2);
+  box-shadow: 0 0 0 3px rgba(31, 27, 22, 0.08);
 }
 
 textarea.field__control {

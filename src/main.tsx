@@ -6,6 +6,7 @@ import '@fontsource-variable/source-serif-4/wght-italic.css'
 import './styles/tokens.css'
 import './styles/base.css'
 import './styles/components.css'
+import './styles/layout.css'
 import App from './App.tsx'
 
 createRoot(document.getElementById('root')!).render(
