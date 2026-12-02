@@ -151,8 +151,10 @@ function ReviewBook() {
           {chapters.map((c) => (
             <button key={c.item.id} type="button" className={`toc-item ${view.kind === 'chapter' && view.index === c.index ? 'toc-item--on' : ''}`} onClick={() => { setView({ kind: 'chapter', index: c.index }); setSel(null); setCompare(null) }}>
               <span className="toc-item__num">{c.index + 1}</span>
-              <span>{c.item.title}</span>
-              {c.sections.some((s) => draft.edits[s.id]) && <span className="toc-item__dot" title="Edited" />}
+              <span className="toc-item__text">
+                {c.item.title}
+                {c.sections.some((s) => draft.edits[s.id]) && <span className="toc-item__edited">Changed</span>}
+              </span>
             </button>
           ))}
           <button type="button" className={`toc-item ${view.kind === 'end' ? 'toc-item--on' : ''}`} onClick={() => { setView({ kind: 'end' }); setSel(null) }}>
@@ -337,10 +339,8 @@ function ReviewBook() {
                 <div className="t-small" style={{ fontWeight: 600 }}>Or let AI rewrite it</div>
                 <div className="intent-grid">
                   {intents.map((it) => {
-                    const Icon = it.icon
                     return (
                       <button key={it.id} type="button" className="intent" title={it.note} disabled={Boolean(busy)} onClick={() => rewrite(it.id)}>
-                        <Icon size={16} aria-hidden />
                         <span className="intent__label">{it.label}</span>
                       </button>
                     )
@@ -356,7 +356,7 @@ function ReviewBook() {
                   <input
                     className="field__control"
                     value={instruction}
-                    placeholder="Or say what to change…"
+                    placeholder="Describe a change…"
                     aria-label="Say what to change"
                     maxLength={140}
                     onChange={(e) => {
