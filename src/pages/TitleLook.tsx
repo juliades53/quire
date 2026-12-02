@@ -55,8 +55,8 @@ function TitleForm() {
                   {t.title}
                 </Chip>
               ))}
-              <button type="button" className="add-link" onClick={() => setOffset((o) => o + 1)}>
-                <IconRefresh size={14} aria-hidden /> More
+              <button type="button" className="chip chip--ghost" onClick={() => setOffset((o) => o + 1)}>
+                <IconRefresh size={16} aria-hidden /> More ideas
               </button>
             </div>
           </div>
@@ -83,13 +83,11 @@ function TitleForm() {
                 <button key={d.id} type="button" role="radio" aria-checked={selected} className={`cover-option ${selected ? 'cover-option--on' : ''}`} onClick={() => update({ direction: d.id })}>
                   <span className="cover-option__art">
                     <Cover title={draft.title || 'Untitled'} subtitle={draft.subtitle} author={draft.author || book.sampleAuthor} theme={book.theme} direction={d.id} width="100%" />
-                    {selected && (
-                      <span className="cover-option__check" aria-hidden>
-                        <IconCheck size={14} stroke={3} />
-                      </span>
-                    )}
                   </span>
-                  <span className="cover-option__name">{d.name}</span>
+                  <span className="cover-option__name">
+                    {selected && <IconCheck size={16} stroke={2.5} aria-hidden />}
+                    {d.name}
+                  </span>
                 </button>
               )
             })}

@@ -184,9 +184,9 @@ function MotifArt({ t, uid, x, y, w, h, onDark }: { t: CoverTheme; uid: string; 
     )
   }
   if (t.motif === 'steps') {
-    const unit = Math.min(w / 5.2, h / 5.4)
+    const unit = Math.min(w / 5.2, h / 6.4)
     const total = 4 * unit * 0.9 + 3 * unit * 0.22
-    return <Steps t={t} x={x + (w - total) / 2} base={y + h * 0.86} unit={unit} colors={[line, t.accent]} />
+    return <Steps t={t} x={x + (w - total) / 2} base={y + h * 0.88} unit={unit} colors={[line, t.accent]} />
   }
   const r = Math.min(w, h) * 0.27
   return (
@@ -245,7 +245,7 @@ function TypeCover({ title, subtitle, author, theme: t, uid }: CoverProps & { ui
           {l}
         </text>
       ))}
-      <g transform="translate(410 760)">
+      <g transform={`translate(50 ${H - 50 - 104}) scale(0.8)`}>
         <MotifMark t={t} uid={uid} />
       </g>
     </g>
@@ -256,9 +256,9 @@ function MotifMark({ t, uid }: { t: CoverTheme; uid: string }) {
   if (t.motif === 'sun') {
     return (
       <g>
-        <path d="M 30 100 A 60 60 0 0 1 150 100 Z" fill={t.accent} />
-        <rect x={0} y={108} width={180} height={6} fill={t.onBg} />
-        <rect x={20} y={124} width={140} height={4} fill={t.onBg} opacity={0.6} />
+        <path d="M 0 106 A 64 64 0 0 1 128 106 Z" fill={t.accent} />
+        <rect x={0} y={114} width={128} height={5} fill={t.onBg} />
+        <rect x={0} y={126} width={128} height={4} fill={t.onBg} opacity={0.6} />
       </g>
     )
   }
@@ -266,7 +266,7 @@ function MotifMark({ t, uid }: { t: CoverTheme; uid: string }) {
     return (
       <g>
         {[30, 55, 85, 120].map((h, i) => (
-          <rect key={i} x={i * 44} y={130 - h} width={36} height={h} fill={i === 3 ? t.accent : t.onBg} />
+          <rect key={i} x={i * 32} y={130 - h} width={26} height={h} fill={i === 3 ? t.accent : t.onBg} />
         ))}
       </g>
     )
@@ -275,13 +275,13 @@ function MotifMark({ t, uid }: { t: CoverTheme; uid: string }) {
     <g>
       <defs>
         <clipPath id={`${uid}-mark`}>
-          <circle cx={90} cy={70} r={62} />
+          <circle cx={65} cy={65} r={65} />
         </clipPath>
       </defs>
       <g clipPath={`url(#${uid}-mark)`}>
-        <Gingham id={`${uid}-mg`} x={20} y={0} w={150} h={140} size={16} color={t.accent} base={t.paper} />
+        <Gingham id={`${uid}-mg`} x={0} y={0} w={130} h={130} size={16} color={t.accent} base={t.paper} />
       </g>
-      <circle cx={90} cy={70} r={62} fill="none" stroke={t.onBg} strokeWidth={4} />
+      <circle cx={65} cy={65} r={52} fill="none" stroke={t.paper} strokeWidth={3} opacity={0.9} />
     </g>
   )
 }

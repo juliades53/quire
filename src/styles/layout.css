@@ -426,6 +426,10 @@
 }
 
 .cover-option__name {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   font-size: var(--text-md);
   color: var(--ink-2);
 }

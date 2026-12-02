@@ -161,6 +161,16 @@ textarea.field__control {
   border-color: var(--ink-3);
 }
 
+.chip--ghost {
+  border-style: dashed;
+  background: transparent;
+  color: var(--ink-2);
+}
+
+.chip--ghost:hover {
+  color: var(--ink);
+}
+
 .chip[aria-pressed='true'] {
   background: var(--ink);
   border-color: var(--ink);
