@@ -2,33 +2,73 @@
 
 Turn a raw idea into a designed ebook with AI. A desktop web prototype for the Contrast UX Product Design Builder test task.
 
-**Live prototype:** https://quire-seven-mu.vercel.app
+- **Live prototype:** https://quire-seven-mu.vercel.app
+- **Research and product structure:** [docs/research.md](docs/research.md)
+- **Design system:** https://quire-seven-mu.vercel.app/#/design-system
 
-> Work in progress: process notes and research summary are coming.
+Best path for a first look: on the start screen pick **Morning routine for parents**. That sample book is written in full.
 
 ## The flow
 
-1. **Start**: one line about the book. Unclear input gets a friendly hint, not an error.
-2. **Brief**: who it is for, what it is for (grow a list, sell it, just for me), tone, and an optional personal angle.
-3. **Title and look**: title ideas, author name, three cover styles drawn live from the topic.
+Three phases in the header: Plan, Write, Share.
+
+1. **Start**: one line about the book. A one-word or unclear idea gets a friendly hint, not an error.
+2. **Brief**: who it is for, what it is for (grow my list, sell it, just for me), voice, and an optional story only you know. On the right, "Your book so far" shows the cover and your answers.
+3. **Title and cover**: title ideas, author name, three cover directions drawn live from the topic.
 4. **Outline**: rename, reorder, add or remove chapters before anything is written.
-5. **Write**: the book is built in front of you: cover first, then chapters streaming into a real page, with a progress rail, time left and a simulated failure that recovers on its own.
-6. **Review**: click any section to rewrite it (shorter, simpler, add an example, more like me, or your own words), compare with before, undo.
-7. **Share**: PDF (print dialog, A5 layout) and a real EPUB file, a reading link with an optional email gate, and a store kit for books that will be sold.
+5. **Write**: the book is built in front of you. The cover prints first, then chapters are written onto a real page, with named stages, a counter and time left. Finished chapters can be read while the rest is written. Chapter 4 fails once per session to show how errors recover.
+6. **Review**: pick a section and edit the text yourself, or let AI rewrite it (shorter, simpler, add an example, more like me, or your own words). Show before, undo.
+7. **Share**: one main action that depends on the goal (publish a link, download EPUB or PDF), an email gate for lead magnets, and a store kit for books that will be sold.
 8. **Reader page**: what someone sees when they open the link.
 
-AI output is simulated with three prepared sample books. Your topic is matched to the closest one by keywords.
+AI output is simulated with three prepared books. Your idea is matched to the closest one by keywords. The "Prototype" badge in the header lists everything that is simulated. PDF, EPUB and the cover image are real files.
 
-## What is here
+## Key decisions
 
-- **Design system** (`/#/design-system`): colour, type, spacing, components and the cover system.
-- **Cover system**: every cover is drawn in code (SVG). The book's theme sets the palette and a motif from the topic; the direction sets the composition. Three directions × three themes = nine distinct covers.
+- **A finished book before any editing.** Designrr users left before they finished their first project (Contrast's own case study). So the brief is short, the defaults are smart, and the whole book is on screen in about a minute.
+- **Two places to steer.** The outline before writing (cheap to change) and the review after (small, safe edits). No full editor: reviews of other tools say it gets in beginners' way.
+- **No sign-up wall.** Everything works without an account. Sign-in comes only at download or publish, when the book is already yours. The book is saved in the browser, so nothing is lost.
+- **The ending depends on the goal.** A lead magnet gets a reading link with an email gate. A book to sell gets EPUB, a store kit and a note on Amazon's AI disclosure rules. A personal book gets a PDF to print.
+- **Covers are designed, not pasted.** Every cover is drawn in code (SVG): the topic sets the palette and the drawing, the direction sets the composition. No AI images, because generated art dropped into a layout is what makes AI books look cheap.
+- **Paper, not screen.** Warm paper, warm ink and one blue-ink accent, like an editor's pen, only for the main action, progress and the current step. Schibsted Grotesk runs the interface; Newsreader sets the book, the covers, page titles and the wordmark.
+- **What I cut:** import from blogs or PDFs, a full editor, images inside chapters, DOCX, flipbooks, analytics, other languages, pricing. Details in [docs/research.md](docs/research.md).
 
-## Design decisions
+## How I worked with AI
 
-- **Paper, not screen.** Warm paper and warm ink, one blue-ink accent (like an editor's pen) for the next step and progress. Covers bring their own colour.
-- **The tool is sans, the book is serif.** Schibsted Grotesk runs the interface; Newsreader sets the book, the covers, the page titles and the wordmark, so the product feels like a publisher, not a dashboard.
-- **Covers are designed, not pasted.** No stock or AI images on covers: research showed generated art dropped into a layout is what makes AI books look cheap.
+I worked with Claude through the whole task: research, product decisions, design system, code, testing and review. I had about three days. My role was product designer and art director: I set the direction, made the decisions and reviewed every screen in the browser. Claude did the searching, drafting and coding.
+
+**1. Research (day 1).** I read the brief and asked Oran four questions first. Then I did the desk research with Claude in Russian, my first language, because I think faster in it, and translated it at the end. Claude found and summarised sources: Designrr's help centre and reviews, 8 competitors, Amazon KDP rules, and research on waiting in AI products. I opened each source myself before using a claim.
+
+**2. Product structure.** Claude proposed the flow and the options. I made the calls: the name (Quire, from Quire, Bindery and Folio), freemium with a free first book, sign-in at download and not before the start, short books, an ending that depends on the goal, and three demo books instead of a fake "AI" that writes anything badly.
+
+**3. Design system.** Claude made several visual directions. I chose the "publishing house" one and rejected decorative and too fancy serif fonts. The tokens, components and the cover system were built in code from day one, so every screen uses the same parts.
+
+**4. Building.** Claude Code wrote the React app and pushed it to GitHub; Vercel deploys every commit. Claude also ran the whole flow in a headless browser after each change and sent me screenshots, so broken states were caught before I saw them.
+
+**5. Review rounds.** This is where most of the design happened. I went through the prototype many times and gave feedback in rounds, and Claude fixed it. Then I asked Claude to review the whole product as a senior designer from a studio, and we fixed what came out of that too.
+
+### Where AI sped things up
+
+- Research: finding, reading and comparing sources in hours instead of days.
+- Going from a decision to a working screen in minutes. A real EPUB export, a print-ready PDF layout and covers drawn in code would have taken me much longer alone.
+- Testing: the full flow checked in a browser after every change.
+- Options: when I wasn't sure (for example how to mark an edited chapter), Claude drew four variants side by side and I picked one.
+
+### Where AI was not enough
+
+- **Taste.** The first versions worked but looked generic: too much text on the first screen, six numbered steps that felt long, icons that added nothing, cards for everything. I had to point at each of these.
+- **Details it did not see.** Inner spacing bigger than outer spacing, chips jumping when selected, a page that scrolled with nothing below, short words left hanging at line ends, cover titles touching the edge after a font change, a dot with no meaning in the contents. AI fixed each one fast once I named it, but did not notice them on its own.
+- **Its own blind spots.** The first palette (cream and terracotta) was very close to Claude's own brand. I only changed it after asking for a critical review.
+- **Honesty of numbers.** The first page estimate said 31 pages for a book with much less text. We changed it to an honest calculation.
+- **Sources.** One competitor article said Designrr has no AI writing. Designrr's own help centre shows it does. Checking sources stayed my job.
+
+### What I decided myself
+
+The product goal and metrics, what to cut, the sign-in moment, the name, the visual direction and fonts, the default cover style, the change of accent colour, adding direct text editing next to AI rewrites (it felt wrong that you could only ask AI to change your own book), and one main action on the last screen.
+
+### What I would do next
+
+Test the flow with 5 people from the target groups, connect real generation behind the same screens, and measure activation (share of people who reach a finished book) and time to the first book.
 
 ## Run locally
 
