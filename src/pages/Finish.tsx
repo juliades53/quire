@@ -98,7 +98,7 @@ function FinishBook() {
 
   return (
     <Shell step={5}>
-      <PageHead eyebrow="Step 6 of 6" title="Your book is ready" lead={`${chapters.length} chapters, about ${size.pages} pages. Download it, share a link, or both.`} />
+      <PageHead title="Your book is ready" lead={`${chapters.length} chapters, about ${size.pages} pages. Download it, share a link, or both.`} />
 
       {error && (
         <div style={{ marginBottom: 'var(--space-5)' }}>

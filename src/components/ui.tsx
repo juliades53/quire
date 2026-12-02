@@ -85,10 +85,10 @@ export function Field({
       ) : (
         <input {...common} onChange={(e) => onChange(e.target.value)} />
       )}
-      {(hint || error || maxLength) && (
+      {(hint || error || (maxLength && value.length > maxLength * 0.8)) && (
         <div className="field__foot" id={describedBy}>
           <span className={error ? 'field__error' : undefined}>{error ?? hint}</span>
-          {maxLength && (
+          {maxLength && value.length > maxLength * 0.8 && (
             <span>
               {value.length}/{maxLength}
             </span>

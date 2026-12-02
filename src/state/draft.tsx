@@ -76,7 +76,7 @@ export function DraftProvider({ children }: { children: ReactNode }) {
       purpose: book.defaultPurpose,
       gate: book.defaultPurpose === 'list',
       tones: book.defaultTones,
-      audience: '',
+      audience: book.audienceIdeas[0],
       title: book.titleIdeas[0].title,
       subtitle: book.titleIdeas[0].subtitle,
       outline: defaultOutline(match.id, book.defaultPurpose),

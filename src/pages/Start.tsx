@@ -1,22 +1,32 @@
 import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { IconArrowRight, IconBook2, IconListDetails, IconSend } from '@tabler/icons-react'
+import { IconArrowRight } from '@tabler/icons-react'
 import { Shell } from '../components/Shell'
-import { Button, Chip } from '../components/ui'
+import { Button, Chip, Dialog } from '../components/ui'
 import { Cover } from '../components/Cover'
 import { sampleBooks } from '../data/themes'
 import { checkIdea } from '../data/books'
 import { useDraft } from '../state/draft'
 import './start.css'
 
-const examples = ['A calm morning routine for busy parents', 'How new freelancers can set their rates', "Our family recipes from Nana's kitchen"]
+const examples = [
+  { label: 'Morning routine for parents', idea: 'A calm morning routine for busy parents' },
+  { label: 'Pricing for freelancers', idea: 'How new freelancers can set their rates' },
+  { label: 'Family recipes', idea: "Our family recipes from Nana's kitchen" },
+]
 
 export default function Start() {
   const { draft, startFromIdea } = useDraft()
   const navigate = useNavigate()
   const [idea, setIdea] = useState('')
   const [error, setError] = useState('')
+  const [replace, setReplace] = useState<string | null>(null)
   const hasDraft = Boolean(draft.idea)
+
+  const begin = (value: string) => {
+    startFromIdea(value.trim())
+    navigate('/brief')
+  }
 
   const submit = (value: string) => {
     const check = checkIdea(value)
@@ -24,8 +34,8 @@ export default function Start() {
       setError(check.message)
       return
     }
-    startFromIdea(value.trim())
-    navigate('/brief')
+    if (hasDraft) setReplace(value)
+    else begin(value)
   }
 
   const onSubmit = (e: FormEvent) => {
@@ -37,9 +47,8 @@ export default function Start() {
     <Shell wide>
       <section className="hero">
         <div className="hero__text">
-          <div className="t-eyebrow">AI ebook studio</div>
-          <h1 className="t-display hero__title">Turn an idea into a book you're proud to share</h1>
-          <p className="hero__lead">Describe it in one line. Quire drafts the chapters, designs the cover and binds it into a book you can download or share, in about two minutes.</p>
+          <h1 className="t-display hero__title">Turn an idea into a book</h1>
+          <p className="hero__lead">Describe it in one sentence. Quire writes it, designs the cover and gets it ready to share.</p>
 
           <form className="idea" onSubmit={onSubmit} noValidate>
             <label htmlFor="idea" className="sr-only">
@@ -54,39 +63,37 @@ export default function Start() {
                 autoComplete="off"
                 placeholder="What is your book about?"
                 aria-invalid={Boolean(error) || undefined}
-                aria-describedby="idea-help"
+                aria-describedby={error ? 'idea-error' : undefined}
                 onChange={(e) => {
                   setIdea(e.target.value)
                   if (error) setError('')
                 }}
               />
               <Button variant="primary" size="lg" type="submit" iconRight={<IconArrowRight size={18} />}>
-                Start my book
+                Start
               </Button>
             </div>
-            <div id="idea-help" className={error ? 'idea__error' : 'idea__help'} role={error ? 'alert' : undefined}>
-              {error || 'Free to try. No account until you want to keep your book.'}
-            </div>
+            {error && (
+              <div id="idea-error" className="idea__error" role="alert">
+                {error}
+              </div>
+            )}
           </form>
 
           <div className="idea__examples">
-            <span className="t-small t-muted">Or try</span>
             {examples.map((ex) => (
-              <Chip key={ex} onClick={() => submit(ex)}>
-                {ex}
+              <Chip key={ex.label} onClick={() => submit(ex.idea)}>
+                {ex.label}
               </Chip>
             ))}
           </div>
 
           {hasDraft && (
-            <div className="resume">
-              <span className="t-small">
-                You have a book in progress: <strong>{draft.title || draft.topic}</strong>
-              </span>
-              <Button size="sm" onClick={() => navigate(draft.built ? '/book' : '/brief')}>
-                Continue it
-              </Button>
-            </div>
+            <button type="button" className="resume" onClick={() => navigate(draft.built ? '/book' : '/brief')}>
+              <span className="t-small t-muted">Continue</span>
+              <span className="resume__title">{draft.title || draft.topic}</span>
+              <IconArrowRight size={16} aria-hidden />
+            </button>
           )}
         </div>
 
@@ -99,20 +106,19 @@ export default function Start() {
         </div>
       </section>
 
-      <section className="how">
-        {[
-          { icon: <IconListDetails size={22} />, title: 'Describe it', text: 'Who it is for, what it is for, and the one story only you can tell.' },
-          { icon: <IconBook2 size={22} />, title: 'Shape it', text: 'Pick a title and a cover, change the chapters before a word is written.' },
-          { icon: <IconSend size={22} />, title: 'Share it', text: 'Watch it being written, fix what you want, then download or share a link.' },
-        ].map((s, i) => (
-          <div key={s.title} className="how__step">
-            <div className="how__icon">{s.icon}</div>
-            <div className="t-caption">Step {i + 1}</div>
-            <div className="t-h3">{s.title}</div>
-            <p className="t-small t-secondary">{s.text}</p>
-          </div>
-        ))}
-      </section>
+      <Dialog open={replace !== null} onClose={() => setReplace(null)} title="Start a new book?">
+        <p className="t-secondary" style={{ marginBottom: 'var(--space-5)' }}>
+          This replaces &ldquo;{draft.title || draft.topic}&rdquo;, the book you have in progress in this browser.
+        </p>
+        <div className="row-end">
+          <Button variant="ghost" onClick={() => setReplace(null)}>
+            Keep it
+          </Button>
+          <Button variant="primary" onClick={() => replace && begin(replace)}>
+            Start new book
+          </Button>
+        </div>
+      </Dialog>
     </Shell>
   )
 }

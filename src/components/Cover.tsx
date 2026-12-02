@@ -353,8 +353,8 @@ function ClothPattern({ t, uid }: { t: CoverTheme; uid: string }) {
 }
 
 function ClothCover({ title, subtitle, author, theme: t, uid }: CoverProps & { uid: string }) {
-  const lines = wrap(title, 14, 3)
-  const size = fitSize(lines, 360, 66, 0.5)
+  const lines = wrap(title, 12, 3)
+  const size = fitSize(lines, 300, 58, 0.52)
   const labelX = 90
   const labelY = 250
   const labelW = 420

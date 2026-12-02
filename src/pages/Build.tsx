@@ -145,7 +145,7 @@ function Builder() {
     <Shell step={3} wide>
       <div className="build">
         <aside className="build__rail">
-          <PageHead eyebrow="Step 4 of 6" title={done ? 'Your book is ready' : 'Writing your book'} />
+          <PageHead title={done ? 'Your book is ready' : 'Writing your book'} />
           <BuildRail stages={stages} />
         </aside>
 

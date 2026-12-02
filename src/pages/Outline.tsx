@@ -1,11 +1,11 @@
 import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { IconArrowLeft, IconArrowDown, IconArrowUp, IconGripVertical, IconPlus, IconRotate, IconSparkles, IconTrash } from '@tabler/icons-react'
+import { IconArrowLeft, IconGripVertical, IconPlus, IconSparkles, IconX } from '@tabler/icons-react'
 import { ActionBar, PageHead, Shell } from '../components/Shell'
-import { Button, Card, Message } from '../components/ui'
+import { Button, Message } from '../components/ui'
 import { Cover } from '../components/Cover'
 import { books, defaultOutline } from '../data/books'
-import { bookSize, purposeInfo } from '../data/purpose'
+import { bookSize } from '../data/purpose'
 import type { OutlineItem } from '../data/types'
 import { useDraft } from '../state/draft'
 import { RequireDraft } from './guards'
@@ -85,7 +85,7 @@ function OutlineEditor() {
 
   return (
     <Shell step={2}>
-      <PageHead eyebrow="Step 3 of 6" title="Shape the chapters" lead="This is the cheapest moment to change the book. Rename, reorder, add or remove chapters before anything is written." />
+      <PageHead title="Shape the chapters" lead="Change anything now, before it's written. Drag to reorder." />
       <div className="split">
         <div className="stack-5">
           {notice && (
@@ -109,82 +109,72 @@ function OutlineEditor() {
                   move(from, i)
                 }}
               >
-                <span className="outline__grip" aria-hidden>
+                <span className="outline__grip" title="Drag to reorder" aria-hidden>
                   <IconGripVertical size={16} />
                 </span>
-                <span className="outline__num">{String(i + 1).padStart(2, '0')}</span>
+                <span className="outline__num">{i + 1}</span>
                 <div className="outline__fields">
-                  <input className="outline__title" value={item.title} placeholder="Chapter title" aria-label={`Chapter ${i + 1} title`} maxLength={70} onChange={(e) => edit(item.id, { title: e.target.value })} />
-                  <textarea
+                  <input
+                    className="outline__title"
+                    value={item.title}
+                    placeholder="Chapter title"
+                    aria-label={`Chapter ${i + 1} title. Alt and arrow keys move it.`}
+                    maxLength={70}
+                    onChange={(e) => edit(item.id, { title: e.target.value })}
+                    onKeyDown={(e) => {
+                      if (e.altKey && e.key === 'ArrowUp') {
+                        e.preventDefault()
+                        move(i, i - 1)
+                      }
+                      if (e.altKey && e.key === 'ArrowDown') {
+                        e.preventDefault()
+                        move(i, i + 1)
+                      }
+                    }}
+                  />
+                  <input
                     className="outline__summary"
                     value={item.summary}
-                    rows={2}
-                    placeholder="What should this chapter cover? Optional, we'll work it out from the title."
+                    placeholder="What it covers (optional)"
                     aria-label={`Chapter ${i + 1} summary`}
                     maxLength={200}
                     onChange={(e) => edit(item.id, { summary: e.target.value })}
                   />
                 </div>
-                <div className="outline__tools">
-                  <button type="button" className="icon-btn" aria-label="Move up" disabled={i === 0} onClick={() => move(i, i - 1)}>
-                    <IconArrowUp size={16} />
-                  </button>
-                  <button type="button" className="icon-btn" aria-label="Move down" disabled={i === items.length - 1} onClick={() => move(i, i + 1)}>
-                    <IconArrowDown size={16} />
-                  </button>
-                  <button type="button" className="icon-btn" aria-label={`Remove chapter ${i + 1}`} onClick={() => remove(i)}>
-                    <IconTrash size={16} />
-                  </button>
-                </div>
+                <button type="button" className="outline__remove" aria-label={`Remove chapter ${i + 1}`} onClick={() => remove(i)}>
+                  <IconX size={14} aria-hidden /> Remove
+                </button>
               </li>
             ))}
           </ol>
+          <button type="button" className="outline__add" onClick={add}>
+            <IconPlus size={16} aria-hidden /> Add a chapter
+          </button>
           {removed && (
             <Message tone="info" action={<Button size="sm" onClick={undoRemove}>Undo</Button>}>
               Removed &ldquo;{removed.item.title || 'Untitled chapter'}&rdquo;.
             </Message>
           )}
-          <div className="row">
-            <Button iconLeft={<IconPlus size={16} />} onClick={add}>
-              Add a chapter
-            </Button>
-            <Button variant="ghost" iconLeft={<IconRotate size={16} />} onClick={() => set(defaultOutline(draft.bookId, draft.purpose))}>
-              Back to the suggested outline
-            </Button>
-          </div>
+          <button type="button" className="add-link" style={{ color: 'var(--ink-3)' }} onClick={() => set(defaultOutline(draft.bookId, draft.purpose))}>
+            Reset to the suggested outline
+          </button>
         </div>
 
         <aside className="aside-sticky">
-          <Card>
-            <div className="stack-5">
-              <div className="row" style={{ flexWrap: 'nowrap', alignItems: 'flex-start', gap: 'var(--space-4)' }}>
-                <Cover title={draft.title} subtitle={draft.subtitle} author={draft.author} theme={book.theme} direction={draft.direction} width={88} />
-                <div className="stack-3">
-                  <div className="t-small" style={{ fontWeight: 600 }}>{draft.title}</div>
-                  <div className="t-small t-secondary">
-                    {items.length} chapters · about {size.pages} pages
-                  </div>
-                  <div className="t-small t-secondary">For {draft.audience.toLowerCase()}</div>
-                </div>
+          <div className="mini-book">
+            <Cover title={draft.title} subtitle={draft.subtitle} author={draft.author} theme={book.theme} direction={draft.direction} width={120} />
+            <div className="mini-book__text">
+              <div className="t-small" style={{ fontWeight: 600 }}>{draft.title}</div>
+              <div className="t-small t-secondary">
+                {items.length} chapters · about {size.pages} pages
               </div>
-              <hr className="divider" />
-              <div className="stack-3">
-                <div className="t-small" style={{ fontWeight: 500 }}>When you press Write</div>
-                <ul className="check-list">
-                  <li>The cover is set first, then each chapter in order</li>
-                  <li>You can read chapter 1 while the rest is written</li>
-                  {draft.angle && <li>Your angle goes into chapter 1</li>}
-                  <li>Last page: {purposeInfo[draft.purpose].label.toLowerCase()}</li>
-                </ul>
-                {!draft.angle && (
-                  <p className="hint">
-                    No personal angle yet. Books with one sound less generic.{' '}
-                    <a href="#/brief">Add it in the brief</a>
-                  </p>
-                )}
-              </div>
+              {!draft.angle && (
+                <a className="t-small" href="#/brief">
+                  Add your own story
+                </a>
+              )}
             </div>
-          </Card>
+          </div>
         </aside>
       </div>
       <ActionBar note="About a minute to write.">

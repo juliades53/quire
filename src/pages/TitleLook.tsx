@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { IconArrowLeft, IconArrowRight, IconRefresh } from '@tabler/icons-react'
+import { IconArrowLeft, IconArrowRight, IconCheck, IconRefresh } from '@tabler/icons-react'
 import { ActionBar, PageHead, Shell } from '../components/Shell'
 import { Button, Chip, Field } from '../components/ui'
 import { Cover, coverDirections } from '../components/Cover'
@@ -26,44 +26,43 @@ function TitleForm() {
 
   const next = () => {
     const e: typeof errors = {}
-    if (draft.title.trim().length < 2) e.title = 'Give the book a title. You can pick one of the ideas above.'
-    if (draft.author.trim().length < 2) e.author = 'Add the name to print on the cover. A pen name is fine.'
+    if (draft.title.trim().length < 2) e.title = 'Give the book a title, or pick one of the ideas.'
+    if (draft.author.trim().length < 2) e.author = 'Add the name for the cover. A pen name is fine.'
     setErrors(e)
     if (!Object.keys(e).length) navigate('/outline')
   }
 
   return (
     <Shell step={1}>
-      <PageHead eyebrow="Step 2 of 6" title="Name it and pick a cover" lead="The cover is drawn from your topic, so it changes as you type." />
+      <PageHead title="Name it and choose a cover" />
 
       <div className="title-layout">
-        <div className="stack-6">
-          <div>
-            <div className="label">Title ideas</div>
-            <div className="row">
+        <div className="form">
+          <div className="group">
+            <Field
+              label="Title"
+              value={draft.title}
+              maxLength={60}
+              onChange={(v) => {
+                update({ title: v })
+                if (errors.title) setErrors({ ...errors, title: undefined })
+              }}
+              error={errors.title}
+            />
+            <div className="row" style={{ gap: 'var(--space-2)' }}>
               {ideas.map((t) => (
                 <Chip key={t.title} selected={draft.title === t.title} onClick={() => update({ title: t.title, subtitle: t.subtitle })}>
                   {t.title}
                 </Chip>
               ))}
-              <Button variant="ghost" size="sm" iconLeft={<IconRefresh size={14} />} onClick={() => setOffset((o) => o + 1)}>
-                More ideas
-              </Button>
+              <button type="button" className="add-link" onClick={() => setOffset((o) => o + 1)}>
+                <IconRefresh size={14} aria-hidden /> More
+              </button>
             </div>
           </div>
-          <Field
-            label="Title"
-            value={draft.title}
-            maxLength={60}
-            onChange={(v) => {
-              update({ title: v })
-              if (errors.title) setErrors({ ...errors, title: undefined })
-            }}
-            error={errors.title}
-          />
           <Field label="Subtitle" optional value={draft.subtitle} maxLength={70} onChange={(v) => update({ subtitle: v })} />
           <Field
-            label="Author name"
+            label="Author"
             value={draft.author}
             maxLength={40}
             placeholder={book.sampleAuthor}
@@ -75,26 +74,27 @@ function TitleForm() {
           />
         </div>
 
-        <div>
-          <div className="label">Cover style</div>
-          <div className="cover-picker">
+        <div className="group">
+          <div className="label">Cover</div>
+          <div className="cover-picker" role="radiogroup" aria-label="Cover style">
             {coverDirections.map((d) => {
               const selected = draft.direction === d.id
               return (
-                <button key={d.id} type="button" className={`cover-option ${selected ? 'cover-option--on' : ''}`} aria-pressed={selected} onClick={() => update({ direction: d.id })}>
-                  <Cover title={draft.title || 'Untitled'} subtitle={draft.subtitle} author={draft.author || book.sampleAuthor} theme={book.theme} direction={d.id} width="100%" />
-                  <span className="cover-option__name">
-                    {d.name}
-                    {d.id === 'motif' && <span className="badge">Recommended</span>}
+                <button key={d.id} type="button" role="radio" aria-checked={selected} className={`cover-option ${selected ? 'cover-option--on' : ''}`} onClick={() => update({ direction: d.id })}>
+                  <span className="cover-option__art">
+                    <Cover title={draft.title || 'Untitled'} subtitle={draft.subtitle} author={draft.author || book.sampleAuthor} theme={book.theme} direction={d.id} width="100%" />
+                    {selected && (
+                      <span className="cover-option__check" aria-hidden>
+                        <IconCheck size={14} stroke={3} />
+                      </span>
+                    )}
                   </span>
-                  <span className="t-caption">{d.note}</span>
+                  <span className="cover-option__name">{d.name}</span>
                 </button>
               )
             })}
           </div>
-          <p className="hint" style={{ marginTop: 'var(--space-3)' }}>
-            Palette and drawing come from the topic: {book.theme.name.toLowerCase()}. You can switch the style later.
-          </p>
+          <p className="hint">Colours and drawing come from your topic. The cover updates as you type.</p>
         </div>
       </div>
 
