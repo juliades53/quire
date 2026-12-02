@@ -395,18 +395,11 @@
 }
 
 .toc-item__text {
-  display: flex;
-  flex-direction: column;
+  flex: 1;
 }
 
 .toc-item__edited {
-  align-self: flex-start;
-  margin-top: 6px;
-  padding: 2px 8px;
-  border-radius: var(--radius-pill);
-  background: var(--success-tint);
+  flex: none;
+  margin-top: 2px;
   color: var(--success);
-  font-size: var(--text-xs);
-  font-weight: 600;
-  line-height: 16px;
 }

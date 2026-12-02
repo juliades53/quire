@@ -151,10 +151,12 @@ function ReviewBook() {
           {chapters.map((c) => (
             <button key={c.item.id} type="button" className={`toc-item ${view.kind === 'chapter' && view.index === c.index ? 'toc-item--on' : ''}`} onClick={() => { setView({ kind: 'chapter', index: c.index }); setSel(null); setCompare(null) }}>
               <span className="toc-item__num">{c.index + 1}</span>
-              <span className="toc-item__text">
-                {c.item.title}
-                {c.sections.some((s) => draft.edits[s.id]) && <span className="toc-item__edited">Changed</span>}
-              </span>
+              <span className="toc-item__text">{c.item.title}</span>
+              {c.sections.some((s) => draft.edits[s.id]) && (
+                <span className="toc-item__edited" title="Changed by you" aria-label="Changed by you">
+                  <IconPencil size={15} aria-hidden />
+                </span>
+              )}
             </button>
           ))}
           <button type="button" className={`toc-item ${view.kind === 'end' ? 'toc-item--on' : ''}`} onClick={() => { setView({ kind: 'end' }); setSel(null) }}>
