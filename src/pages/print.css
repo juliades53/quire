@@ -1,0 +1,143 @@
+.print {
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-book);
+  max-width: 148mm;
+  margin: 0 auto;
+}
+
+.print__note {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--paper);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  border-bottom: 1px solid var(--rule);
+}
+
+.print__cover {
+  padding: 0;
+}
+
+.print__cover .cover {
+  border-radius: 0;
+  box-shadow: none;
+  width: 100% !important;
+}
+
+.print__cover .cover::after {
+  display: none;
+}
+
+.print__page {
+  padding: 18mm 16mm;
+}
+
+.print__titlepage {
+  text-align: center;
+  padding-top: 60mm;
+}
+
+.print__titlepage h1 {
+  font-family: var(--font-book);
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.print__sub {
+  font-style: italic;
+  margin-top: 8px;
+}
+
+.print__author {
+  margin-top: 40mm;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.print__h {
+  font-family: var(--font-book);
+  font-size: 24px;
+  line-height: 1.15;
+  margin: 4px 0 16px;
+}
+
+.print__toc {
+  font-size: 15px;
+  line-height: 2;
+  padding-left: 1.2em;
+}
+
+.print__eyebrow {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.print .book-page__body p,
+.print .book-page__body li {
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+
+.print .book-tip p {
+  font-size: 12px;
+}
+
+.print__end {
+  text-align: center;
+  padding-top: 70mm;
+}
+
+@media print {
+  @page {
+    size: A5;
+    margin: 16mm 14mm;
+  }
+  @page :first {
+    margin: 0;
+  }
+  body {
+    background: #fff;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print {
+    max-width: none;
+  }
+  .print__cover {
+    height: 210mm;
+    display: grid;
+    place-items: center;
+    background: #fff;
+    break-after: page;
+  }
+  .print__cover .cover {
+    width: 140mm !important;
+    aspect-ratio: 2 / 3;
+  }
+  .print__page {
+    break-before: page;
+    padding: 0;
+  }
+  .print__titlepage {
+    padding-top: 50mm;
+  }
+  .print__end {
+    padding-top: 60mm;
+  }
+  .print__page h3,
+  .print__page blockquote {
+    break-after: avoid;
+  }
+}

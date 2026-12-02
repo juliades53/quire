@@ -5,6 +5,11 @@ import Start from './pages/Start'
 import Brief from './pages/Brief'
 import TitleLook from './pages/TitleLook'
 import Outline from './pages/Outline'
+import Build from './pages/Build'
+import Review from './pages/Review'
+import Finish from './pages/Finish'
+import Reader from './pages/Reader'
+import Print from './pages/Print'
 
 export default function App() {
   return (
@@ -15,6 +20,11 @@ export default function App() {
           <Route path="/brief" element={<Brief />} />
           <Route path="/title" element={<TitleLook />} />
           <Route path="/outline" element={<Outline />} />
+          <Route path="/build" element={<Build />} />
+          <Route path="/book" element={<Review />} />
+          <Route path="/finish" element={<Finish />} />
+          <Route path="/read/:slug" element={<Reader />} />
+          <Route path="/print" element={<Print />} />
           <Route path="/design-system" element={<DesignSystem />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

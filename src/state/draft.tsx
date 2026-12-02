@@ -74,6 +74,7 @@ export function DraftProvider({ children }: { children: ReactNode }) {
       bookId: match.id,
       demoMatch: match.close ? 'close' : 'far',
       purpose: book.defaultPurpose,
+      gate: book.defaultPurpose === 'list',
       tones: book.defaultTones,
       audience: '',
       title: book.titleIdeas[0].title,

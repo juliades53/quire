@@ -27,7 +27,7 @@ function BriefForm() {
   const [errors, setErrors] = useState<{ topic?: string; audience?: string }>({})
   const size = bookSize(draft.outline.length)
 
-  const setPurpose = (purpose: Purpose) => update({ purpose, outline: defaultOutline(draft.bookId, purpose) })
+  const setPurpose = (purpose: Purpose) => update({ purpose, gate: purpose === 'list', outline: defaultOutline(draft.bookId, purpose) })
 
   const toggleTone = (tone: string) => {
     const has = draft.tones.includes(tone)

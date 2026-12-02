@@ -1,0 +1,139 @@
+.finish {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: var(--space-8);
+  align-items: start;
+}
+
+.finish__cover {
+  position: sticky;
+  top: 96px;
+}
+
+.finish__card-head {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  margin-bottom: var(--space-5);
+  color: var(--accent);
+}
+
+.finish__card-head > div {
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.finish__downloads {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.dl {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-lg);
+  background: var(--page);
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink-2);
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+
+.dl:hover {
+  border-color: var(--ink-3);
+}
+
+.dl--main {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+  color: var(--accent);
+}
+
+.dl > span {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.dl__name {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.dl__note {
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+}
+
+.dl__done {
+  color: var(--success);
+}
+
+.link-box {
+  display: flex;
+  gap: var(--space-2);
+  padding: 4px 4px 4px var(--space-3);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-md);
+  background: var(--page);
+  align-items: center;
+}
+
+.link-box__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.link-box__input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+a.btn {
+  text-decoration: none;
+}
+
+.social-card {
+  display: flex;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--page);
+  max-width: 460px;
+}
+
+.social-card__img {
+  width: 150px;
+  display: grid;
+  place-items: center;
+  padding: var(--space-3);
+  flex: none;
+}
+
+.social-card__text {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  justify-content: center;
+}
+
+.store-blurb {
+  font-family: var(--font-book);
+  font-size: 16px;
+  line-height: 1.6;
+  padding: var(--space-4);
+  background: var(--paper);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-3);
+}
