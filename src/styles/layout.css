@@ -94,7 +94,7 @@
   width: 100%;
   max-width: 1120px;
   margin: 0 auto;
-  padding: var(--space-7) var(--space-6) 140px;
+  padding: var(--space-6) var(--space-6) 104px;
 }
 
 .main--home {
@@ -233,6 +233,14 @@
   gap: 36px;
 }
 
+.form--compact {
+  gap: var(--space-5);
+}
+
+.page-head:has(+ .form--compact) {
+  margin-bottom: var(--space-5);
+}
+
 .group {
   display: flex;
   flex-direction: column;
@@ -285,7 +293,7 @@
   row-gap: 2px;
   align-items: center;
   align-content: start;
-  padding: 14px var(--space-4);
+  padding: 12px var(--space-4);
   border: 1px solid var(--rule-strong);
   border-radius: var(--radius-md);
   background: var(--paper-raised);
@@ -504,4 +512,8 @@
 
 .account__item:hover {
   background: var(--paper-sunken);
+}
+
+.group > .reveal {
+  margin-top: -10px;
 }

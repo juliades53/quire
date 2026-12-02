@@ -9,7 +9,7 @@ export const purposeInfo: Record<Purpose, { label: string; short: string; summar
   },
   sell: {
     label: 'Sell it',
-    short: 'Paid guide or Kindle book',
+    short: 'Paid ebook or guide',
     summary: 'EPUB for Kindle and Apple Books, PDF and a store kit',
     gets: ['EPUB for Kindle and Apple Books, plus PDF', 'A store kit: description, cover image, mockup', 'A note on what Amazon asks about AI'],
   },

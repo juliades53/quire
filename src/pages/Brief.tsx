@@ -64,7 +64,7 @@ function BriefForm() {
     <Shell step={0}>
       <div className="narrow">
         <PageHead title="Tell us about your book" />
-        <div className="form">
+        <div className="form form--compact">
           <Field label="What is it about?" value={draft.topic} onChange={(v) => update({ topic: v })} maxLength={200} error={errors.topic} />
 
           <div className="group">
@@ -127,7 +127,6 @@ function BriefForm() {
                 )
               })}
             </div>
-            <p className="hint">You'll get {purposeInfo[draft.purpose].summary.charAt(0).toLowerCase() + purposeInfo[draft.purpose].summary.slice(1)}.</p>
           </div>
 
           <div className="group">
