@@ -51,10 +51,53 @@ function SavedFlash() {
   )
 }
 
+function useOutside(open: boolean, close: () => void) {
+  const ref = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const onDown = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) close()
+    }
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close()
+    document.addEventListener('mousedown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [open, close])
+  return ref
+}
+
+function PrototypeNote() {
+  const [open, setOpen] = useState(false)
+  const ref = useOutside(open, () => setOpen(false))
+  return (
+    <div className="proto" ref={ref}>
+      <button type="button" className="proto__badge" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        Prototype
+      </button>
+      {open && (
+        <div className="proto__panel" role="dialog" aria-label="About this prototype">
+          <div className="t-h3">What is simulated</div>
+          <ul>
+            <li>AI writing: three sample books, matched to your idea. Some chapters are summaries.</li>
+            <li>Sign-in and publishing: no real account or server.</li>
+            <li>Chapter 4 fails once per session to show the error state.</li>
+            <li>On the writing screen, Skip the wait jumps to the end.</li>
+          </ul>
+          <p className="t-small t-secondary">PDF, EPUB and the cover image are real files.</p>
+        </div>
+      )}
+    </div>
+  )
+}
+
 function Account() {
   const { draft, update } = useDraft()
   const [open, setOpen] = useState(false)
   const [menu, setMenu] = useState(false)
+  const menuRef = useOutside(menu, () => setMenu(false))
   if (!draft.signedIn) {
     return (
       <>
@@ -67,13 +110,13 @@ function Account() {
   }
   const initial = (draft.author || 'You').trim().charAt(0).toUpperCase()
   return (
-    <div className="account">
+    <div className="account" ref={menuRef}>
       <button type="button" className="account__avatar" aria-label="Account" aria-expanded={menu} onClick={() => setMenu((m) => !m)}>
         {initial}
       </button>
       {menu && (
         <div className="account__menu" role="menu">
-          <div className="t-small t-muted account__menu-note">Signed in (prototype)</div>
+          <div className="t-small t-muted account__menu-note">Signed in</div>
           <button
             type="button"
             role="menuitem"
@@ -112,6 +155,7 @@ export function Shell({ children, step, wide = false, home = false }: { children
         {step !== undefined ? <Phases current={phaseOf(step)} /> : <span />}
         <div className="topbar__right">
           {step !== undefined && <SavedFlash />}
+          <PrototypeNote />
           <Account />
         </div>
       </header>
@@ -130,9 +174,9 @@ export function PageHead({ title, lead, children }: { eyebrow?: string; title: s
   )
 }
 
-export function ActionBar({ children, note, narrow = false }: { children: ReactNode; note?: ReactNode; narrow?: boolean }) {
+export function ActionBar({ children, note }: { children: ReactNode; note?: ReactNode }) {
   return (
-    <div className={`action-bar ${narrow ? 'action-bar--narrow' : ''}`}>
+    <div className="action-bar">
       <div className="action-bar__inner">
         <div className="action-bar__note">{note}</div>
         <div className="action-bar__buttons">{children}</div>

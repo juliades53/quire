@@ -3,9 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import { IconArrowLeft, IconGripVertical, IconPlus, IconSparkles, IconX } from '@tabler/icons-react'
 import { ActionBar, PageHead, Shell } from '../components/Shell'
 import { Button, Message } from '../components/ui'
-import { Cover } from '../components/Cover'
-import { books, defaultOutline } from '../data/books'
-import { bookSize } from '../data/purpose'
+import { BookSoFar } from '../components/BookSoFar'
+import { defaultOutline } from '../data/books'
 import type { OutlineItem } from '../data/types'
 import { useDraft } from '../state/draft'
 import { RequireDraft } from './guards'
@@ -25,13 +24,11 @@ export default function Outline() {
 function OutlineEditor() {
   const { draft, update } = useDraft()
   const navigate = useNavigate()
-  const book = books[draft.bookId]
   const items = draft.outline
   const [notice, setNotice] = useState('')
   const [dragId, setDragId] = useState<string | null>(null)
   const [removed, setRemoved] = useState<{ item: OutlineItem; index: number } | null>(null)
   const listRef = useRef<HTMLOListElement>(null)
-  const size = bookSize(items.length)
 
   const set = (next: OutlineItem[]) => update({ outline: next, built: false, edits: {} })
 
@@ -160,22 +157,7 @@ function OutlineEditor() {
           </button>
         </div>
 
-        <aside className="aside-sticky">
-          <div className="mini-book">
-            <Cover title={draft.title} subtitle={draft.subtitle} author={draft.author} theme={book.theme} direction={draft.direction} width={120} />
-            <div className="mini-book__text">
-              <div className="t-small" style={{ fontWeight: 600 }}>{draft.title}</div>
-              <div className="t-small t-secondary">
-                {items.length} chapters · about {size.pages} pages
-              </div>
-              {!draft.angle && (
-                <a className="t-small" href="#/brief">
-                  Add your own story
-                </a>
-              )}
-            </div>
-          </div>
-        </aside>
+        <BookSoFar chapters={items.length} />
       </div>
       <ActionBar note="About a minute to write.">
         <Button variant="ghost" iconLeft={<IconArrowLeft size={16} />} onClick={() => navigate('/title')}>

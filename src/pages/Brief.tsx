@@ -8,6 +8,7 @@ import type { Purpose } from '../data/types'
 import { useDraft } from '../state/draft'
 import { purposeInfo } from '../data/purpose'
 import { RequireDraft } from './guards'
+import { BookSoFar } from '../components/BookSoFar'
 
 const angleExamples = {
   morning: 'I lost 40 minutes every morning to my phone until I started leaving it in the kitchen.',
@@ -60,8 +61,8 @@ function BriefForm() {
 
   return (
     <Shell step={0}>
-      <div className="narrow">
-        <PageHead title="Tell us about your book" />
+      <PageHead title="Tell us about your book" />
+      <div className="split">
         <div className="form form--compact">
           <Field label="What is it about?" value={draft.topic} onChange={(v) => update({ topic: v })} maxLength={200} error={errors.topic} />
 
@@ -156,9 +157,10 @@ function BriefForm() {
 
           {draft.demoMatch === 'far' && <p className="hint">Prototype: AI is simulated, so you'll see the closest sample book.</p>}
         </div>
+        <BookSoFar />
       </div>
 
-      <ActionBar narrow>
+      <ActionBar>
         <Button variant="primary" size="lg" onClick={next} iconRight={<IconArrowRight size={18} />}>
           Continue
         </Button>

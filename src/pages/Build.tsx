@@ -103,7 +103,6 @@ function Builder() {
   }, [words, viewing])
 
   const currentChapter = phase.kind === 'chapter' ? phase.index : -1
-  const coverReady = step >= 2
   const done = phase.kind === 'done'
   const writtenWords = totals.reduce((n, t, i) => n + (i < currentChapter || (currentChapter === -1 && step >= phases.length - 2) ? t : i === currentChapter ? Math.min(words, t) : 0), 0)
   const allWords = totals.reduce((a, b) => a + b, 0)
@@ -141,7 +140,7 @@ function Builder() {
   const shownWords = viewing !== null || done ? Infinity : shown ? words : 0
 
   const activity = done
-    ? 'Your book is ready'
+    ? `All ${chapters.length} chapters written`
     : phase.kind === 'brief'
       ? 'Reading your brief'
       : phase.kind === 'cover'
@@ -184,14 +183,17 @@ function Builder() {
           )}
 
           <div className="build__stage">
-            <div className={`build__cover ${coverReady ? 'build__cover--ready' : ''}`}>
-              {coverReady ? (
-                <Cover title={draft.title} subtitle={draft.subtitle} author={draft.author} theme={book.theme} direction={draft.direction} width="100%" />
+            <div className="build__cover">
+              {phase.kind === 'brief' ? (
+                <div className="blank-book" aria-hidden>
+                  <span>Cover comes next</span>
+                </div>
               ) : (
-                <div className="cover-skeleton">
-                  <span>{phase.kind === 'cover' ? 'Drawing the cover…' : 'Cover comes first'}</span>
+                <div className={`cover-draw ${phase.kind === 'cover' ? 'cover-draw--on' : ''} ${draft.built && step === phases.length - 1 ? 'cover-draw--still' : ''}`}>
+                  <Cover title={draft.title} subtitle={draft.subtitle} author={draft.author} theme={book.theme} direction={draft.direction} width="100%" />
                 </div>
               )}
+              {phase.kind === 'cover' && <p className="build__cover-note">Drawing the cover from your topic…</p>}
               {done && (
                 <div className="stack-3" style={{ marginTop: 'var(--space-5)' }}>
                   <Button variant="primary" size="lg" iconRight={<IconArrowRight size={18} />} onClick={() => navigate('/book')}>
@@ -232,7 +234,7 @@ function Builder() {
                 Stop and edit the outline
               </Button>
               <Button variant="ghost" size="sm" iconLeft={<IconPlayerTrackNext size={14} />} onClick={() => setStep(phases.length - 1)}>
-                Skip the wait (prototype)
+                Skip the wait
               </Button>
             </div>
           )}

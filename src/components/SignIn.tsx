@@ -75,7 +75,7 @@ export function SignInDialog({ open, onClose, onDone, reason, title = 'Keep your
             We sent a sign-in link to <strong>{email}</strong>. It works for 15 minutes.
           </p>
           <Button variant="primary" size="lg" onClick={finish}>
-            I clicked the link (prototype)
+            I clicked the link
           </Button>
         </div>
       )}

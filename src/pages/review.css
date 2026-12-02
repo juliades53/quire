@@ -1,6 +1,6 @@
 .review {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr) 340px;
+  grid-template-columns: 200px minmax(0, 1fr) 300px;
   gap: var(--space-6);
   align-items: start;
 }
@@ -36,13 +36,12 @@
 .toc-item--on {
   background: var(--paper-raised);
   color: var(--ink);
-  font-weight: 500;
   box-shadow: inset 2px 0 0 var(--accent);
 }
 
 .toc-item__num {
   font-family: var(--font-book);
-  color: var(--accent);
+  color: var(--ink-3);
   min-width: 14px;
 }
 
@@ -124,7 +123,7 @@
   gap: 4px;
   font-family: var(--font-ui);
   font-size: var(--text-xs);
-  color: var(--accent);
+  color: var(--ink-2);
   opacity: 0;
   transition: opacity var(--dur-fast) var(--ease-out);
 }
@@ -332,7 +331,7 @@
   background: var(--page);
   text-align: left;
   cursor: pointer;
-  color: var(--accent);
+  color: var(--ink-2);
   transition: border-color var(--dur-fast) var(--ease-out);
 }
 

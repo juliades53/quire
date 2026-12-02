@@ -31,8 +31,8 @@ export const coverDirections: { id: CoverDirection; name: string; note: string }
 
 const W = 600
 const H = 900
-const SERIF = "'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif"
-const SANS = "'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif"
+const SERIF = "'Newsreader Variable', 'Newsreader', Georgia, serif"
+const SANS = "'Schibsted Grotesk Variable', 'Schibsted Grotesk', system-ui, sans-serif"
 
 const SHORT = new Set(['a', 'an', 'the', 'of', 'to', 'in', 'on', 'for', 'and', 'or', 'at', 'by', 'with', 'from', 'your', 'my', 'our', '&', '—', '-'])
 

@@ -1,78 +1,53 @@
 .finish {
   display: grid;
-  grid-template-columns: 280px minmax(0, 1fr);
-  gap: var(--space-8);
+  grid-template-columns: 420px minmax(0, 620px);
+  gap: var(--space-9);
   align-items: start;
 }
 
-.finish__cover {
+.finish__stage {
   position: sticky;
-  top: 96px;
-}
-
-.finish__card-head {
-  display: flex;
-  gap: var(--space-3);
-  align-items: flex-start;
-  margin-bottom: var(--space-5);
-  color: var(--accent);
-}
-
-.finish__card-head > div {
-  color: var(--ink);
+  top: 88px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-}
-
-.finish__downloads {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-3);
-}
-
-.dl {
-  display: flex;
   align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-4);
-  border: 1px solid var(--rule-strong);
+  gap: var(--space-4);
+  padding: var(--space-7) var(--space-8) var(--space-5);
   border-radius: var(--radius-lg);
-  background: var(--page);
-  text-align: left;
-  cursor: pointer;
+  background: var(--paper-sunken);
+}
+
+.finish__cover {
+  width: 100%;
+  filter: drop-shadow(0 18px 28px rgba(31, 27, 22, 0.22));
+}
+
+.finish__meta {
+  font-size: var(--text-sm);
   color: var(--ink-2);
-  transition: border-color var(--dur-fast) var(--ease-out);
+  text-align: center;
 }
 
-.dl:hover {
-  border-color: var(--ink-3);
-}
-
-.dl--main {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent);
-  color: var(--accent);
-}
-
-.dl > span {
+.finish__body {
   display: flex;
   flex-direction: column;
-  flex: 1;
+  gap: var(--space-6);
 }
 
-.dl__name {
-  font-weight: 600;
-  color: var(--ink);
+.finish__body > .page-head {
+  margin-bottom: 0;
 }
 
-.dl__note {
-  font-size: var(--text-xs);
-  color: var(--ink-3);
+.finish__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--rule);
 }
 
-.dl__done {
-  color: var(--success);
+.finish__section > .row {
+  margin-top: var(--space-2);
 }
 
 .link-box {
@@ -130,10 +105,10 @@ a.btn {
 
 .store-blurb {
   font-family: var(--font-book);
-  font-size: 16px;
+  font-size: 17px;
   line-height: 1.6;
-  padding: var(--space-4);
-  background: var(--paper);
+  padding: var(--space-4) var(--space-5);
+  background: var(--page);
+  border: 1px solid var(--rule);
   border-radius: var(--radius-md);
-  margin-bottom: var(--space-3);
 }

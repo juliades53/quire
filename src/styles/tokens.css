@@ -6,16 +6,16 @@
 
   --ink: #1f1b16;
   --ink-2: #5c544a;
-  --ink-3: #756b5e;
+  --ink-3: #6b6156;
   --ink-inverse: #fbf7f0;
 
   --rule: #e2d9c8;
   --rule-strong: #cfc5b4;
 
-  --accent: #8c2f25;
-  --accent-hover: #74261e;
-  --accent-tint: #f1e1da;
-  --accent-ink: #6a2219;
+  --accent: #263f78;
+  --accent-hover: #1c3063;
+  --accent-tint: #e2e7f2;
+  --accent-ink: #1c3063;
 
   --success: #4f6b4a;
   --success-tint: #e3e9dc;
@@ -24,8 +24,8 @@
   --danger: #b42318;
   --danger-tint: #f8e0dc;
 
-  --font-ui: 'Instrument Sans Variable', 'Instrument Sans', system-ui, sans-serif;
-  --font-book: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, serif;
+  --font-ui: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', system-ui, sans-serif;
+  --font-book: 'Newsreader Variable', 'Newsreader', Georgia, serif;
 
   --text-xs: 12px;
   --text-sm: 14px;

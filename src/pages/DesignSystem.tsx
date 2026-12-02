@@ -22,18 +22,18 @@ const colorGroups = [
     items: [
       { token: '--ink', hex: '#1F1B16', role: 'Primary text' },
       { token: '--ink-2', hex: '#5C544A', role: 'Secondary text' },
-      { token: '--ink-3', hex: '#756B5E', role: 'Hints, captions' },
+      { token: '--ink-3', hex: '#6B6156', role: 'Hints, captions' },
       { token: '--rule-strong', hex: '#CFC5B4', role: 'Borders, controls' },
       { token: '--rule', hex: '#E2D9C8', role: 'Hairlines' },
     ],
   },
   {
     name: 'Accent',
-    note: 'Oxblood, like book cloth. One accent, used for the main action and progress only.',
+    note: "Editor's blue ink. One accent, used only for the main action, progress and the current step. Covers bring their own colour.",
     items: [
-      { token: '--accent', hex: '#8C2F25', role: 'Primary action' },
-      { token: '--accent-hover', hex: '#74261E', role: 'Hover' },
-      { token: '--accent-tint', hex: '#F1E1DA', role: 'Focus halo, selection' },
+      { token: '--accent', hex: '#263F78', role: 'Primary action' },
+      { token: '--accent-hover', hex: '#1C3063', role: 'Hover' },
+      { token: '--accent-tint', hex: '#E2E7F2', role: 'Focus halo, selection' },
     ],
   },
   {
@@ -143,16 +143,16 @@ export default function DesignSystem() {
             ))}
           </Section>
 
-          <Section id="typography" title="Typography" intro="Two families with clear jobs. Instrument Sans runs the interface. Source Serif 4 sets the book: chapter text, titles inside pages and covers.">
+          <Section id="typography" title="Typography" intro="Two families with clear jobs. Schibsted Grotesk runs the interface. Newsreader sets the book: chapter text, titles inside pages and covers.">
             <div className="ds-families">
               <Card>
                 <div className="ds-family__sample">Aa</div>
-                <div className="t-h3">Instrument Sans</div>
+                <div className="t-h3">Schibsted Grotesk</div>
                 <p className="t-small t-secondary">Interface · 400, 500, 600</p>
               </Card>
               <Card>
                 <div className="ds-family__sample" style={{ fontFamily: 'var(--font-book)' }}>Aa</div>
-                <div className="t-h3" style={{ fontFamily: 'var(--font-book)' }}>Source Serif 4</div>
+                <div className="t-h3" style={{ fontFamily: 'var(--font-book)' }}>Newsreader</div>
                 <p className="t-small t-secondary">Book · 400, 600, italic</p>
               </Card>
             </div>
@@ -315,7 +315,7 @@ export default function DesignSystem() {
             </div>
           </Section>
 
-          <Section id="book-page" title="Book page" intro="The book's own typography: Source Serif 4 at 17/1.65 on warm white, generous margins.">
+          <Section id="book-page" title="Book page" intro="The book's own typography: Newsreader at 17/1.65 on warm white, generous margins.">
             <BookPage chapter="Chapter 1" title="Why mornings feel rushed">
               <p>Most of us start the day already behind. The phone wakes up before we do, and by the time the kettle boils we have read three emails and one headline we wish we hadn't.</p>
               <p>This chapter is about the first ten minutes. Not a five-hour routine, not a cold shower at dawn. Just ten minutes that belong to you.</p>

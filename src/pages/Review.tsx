@@ -8,7 +8,6 @@ import {
   IconBulb,
   IconCut,
   IconFeather,
-  IconMoodSmile,
   IconPencil,
   IconSparkles,
   IconUser,
@@ -376,7 +375,6 @@ function ReviewBook() {
           {!sel && (
             <Card>
               <div className="stack-3">
-                <IconMoodSmile size={22} style={{ color: 'var(--accent)' }} aria-hidden />
                 <div className="t-h3">Make it yours</div>
                 <p className="t-small t-secondary">Click a section to change it: edit the text yourself or let AI rewrite it. Click the cover to change its style.</p>
                 <p className="t-small t-secondary">Every change can be compared and undone. Nothing is lost.</p>

@@ -44,7 +44,7 @@
 .outline__num {
   font-family: var(--font-book);
   font-size: var(--text-lg);
-  color: var(--accent);
+  color: var(--ink-3);
   transition: opacity var(--dur-fast) var(--ease-out);
 }
 

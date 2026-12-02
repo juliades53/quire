@@ -435,7 +435,7 @@ textarea.field__control {
 }
 
 .toggle__switch[aria-checked='true'] {
-  background: var(--accent);
+  background: var(--ink);
 }
 
 .toggle__switch[aria-checked='true']::after {
@@ -513,7 +513,7 @@ textarea.field__control {
 .book-page__body blockquote {
   margin: var(--space-5) 0;
   padding-left: var(--space-4);
-  border-left: 2px solid var(--accent);
+  border-left: 2px solid var(--ink);
   font-style: italic;
   color: var(--ink-2);
 }
@@ -521,12 +521,17 @@ textarea.field__control {
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-size: var(--text-lg);
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  gap: 9px;
   color: var(--ink);
   text-decoration: none;
+}
+
+.logo__word {
+  font-family: var(--font-book);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
 }
 
 .cover {

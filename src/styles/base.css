@@ -90,10 +90,11 @@ a {
 }
 
 .t-display {
+  font-family: var(--font-book);
   font-size: var(--text-3xl);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.05;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
 }
 
 .t-h1,
@@ -105,7 +106,11 @@ a {
 }
 
 .t-h1 {
-  font-size: var(--text-2xl);
+  font-family: var(--font-book);
+  font-size: 38px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
 }
 
 .t-h2 {
@@ -113,8 +118,8 @@ a {
 }
 
 .t-h3 {
-  font-size: var(--text-lg);
-  letter-spacing: -0.01em;
+  font-size: 18px;
+  letter-spacing: -0.005em;
 }
 
 .t-body {
@@ -135,7 +140,7 @@ a {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--ink-3);
 }
 
 .t-secondary {

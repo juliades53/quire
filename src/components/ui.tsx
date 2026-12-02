@@ -279,12 +279,12 @@ export function Dialog({ open, onClose, title, children }: DialogProps) {
 export function Logo() {
   return (
     <span className="logo">
-      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden>
-        <rect width="32" height="32" rx="7" fill="var(--accent)" />
-        <path d="M10 8h9a5 5 0 0 1 5 5v11H15a5 5 0 0 1-5-5z" fill="var(--paper)" />
-        <path d="M15 13h5M15 17h5" stroke="var(--accent)" strokeWidth="1.6" strokeLinecap="round" />
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden>
+        <rect width="24" height="24" rx="6" fill="var(--ink)" />
+        <path d="M4.5 7.2 11.4 8.6v9.6L4.5 16.8z" fill="var(--paper)" />
+        <path d="M19.5 7.2 12.6 8.6v9.6l6.9-1.4z" fill="var(--paper)" opacity="0.72" />
       </svg>
-      Quire
+      <span className="logo__word">Quire</span>
     </span>
   )
 }
