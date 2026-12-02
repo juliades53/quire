@@ -88,6 +88,19 @@ export default function Start() {
             ))}
           </div>
 
+          <ol className="how">
+            <li>
+              <span className="how__num">1</span>Answer a few questions
+            </li>
+            <li>
+              <span className="how__num">2</span>Quire writes and designs it
+            </li>
+            <li>
+              <span className="how__num">3</span>Download or share
+            </li>
+          </ol>
+          <p className="how__note">About three minutes. Your first book is free.</p>
+
           {hasDraft && (
             <button type="button" className="resume" onClick={() => navigate(draft.built ? '/book' : '/brief')}>
               <span className="t-small t-muted">Continue</span>

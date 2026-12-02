@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 
 export type Motif = 'sun' | 'steps' | 'table'
 
@@ -95,9 +95,30 @@ function wrap(text: string, maxChars: number, maxLines = 4) {
   return balance(toks, n)
 }
 
-function fitSize(lines: string[], box: number, max: number, ratio = 0.5) {
-  const longest = Math.max(...lines.map((l) => l.length), 4)
-  return Math.min(max, box / (longest * ratio))
+let measureCtx: CanvasRenderingContext2D | null = null
+
+function unitWidth(text: string) {
+  if (typeof document === 'undefined') return text.length * 0.55
+  if (!measureCtx) measureCtx = document.createElement('canvas').getContext('2d')
+  if (!measureCtx) return text.length * 0.55
+  measureCtx.font = `600 100px ${SERIF}`
+  return (measureCtx.measureText(text).width / 100) * 0.985
+}
+
+function fitSize(lines: string[], box: number, max: number, _ratio = 0.5) {
+  const widest = Math.max(...lines.map(unitWidth), 2)
+  return Math.min(max, (box * 0.97) / widest)
+}
+
+function useFontsReady() {
+  const [, setReady] = useState(false)
+  useEffect(() => {
+    let alive = true
+    document.fonts?.ready.then(() => alive && setReady(true))
+    return () => {
+      alive = false
+    }
+  }, [])
 }
 
 function Sun({ t, cx, cy, r }: { t: CoverTheme; cx: number; cy: number; r: number }) {
@@ -423,6 +444,7 @@ function ClothCover({ title, subtitle, author, theme: t, uid }: CoverProps & { u
 let counter = 0
 
 export function Cover(props: CoverProps) {
+  useFontsReady()
   const uid = `cv${(counter = (counter + 1) % 100000)}`
   const { direction, width = 240, title, author } = props
   return (

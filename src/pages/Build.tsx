@@ -171,8 +171,9 @@ function Builder() {
     <Shell step={3} wide>
       <div className="build">
         <aside className="build__rail">
-          <PageHead title={done ? 'Your book is ready' : 'Writing your book'} />
+          <PageHead title={done ? 'Ready to review' : 'Writing your book'} />
           <BuildRail stages={stages} />
+          {(done || currentChapter > 0) && <p className="hint build__rail-hint">{done ? 'Click a chapter to jump to it.' : 'Click a finished chapter to read it while the rest is written.'}</p>}
         </aside>
 
         <section className="build__desk" aria-live="polite">

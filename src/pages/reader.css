@@ -10,7 +10,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: var(--space-3) var(--space-6);
+  padding: var(--space-3) var(--inline);
   border-bottom: 1px solid var(--rule);
   background: var(--page);
 }

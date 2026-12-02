@@ -268,3 +268,8 @@
   padding-top: var(--space-7);
   border-top: 1px solid var(--rule);
 }
+
+.build__rail-hint {
+  margin-top: var(--space-2);
+  padding-left: 36px;
+}
