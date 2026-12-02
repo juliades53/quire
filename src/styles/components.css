@@ -154,7 +154,7 @@ textarea.field__control {
   background: var(--paper-raised);
   font-size: 15px;
   cursor: pointer;
-  transition: all var(--dur-fast) var(--ease-out);
+  transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
 }
 
 .chip:hover {

@@ -109,7 +109,7 @@ type ChipProps = {
 export function Chip({ selected = false, onClick, icon, children }: ChipProps) {
   return (
     <button type="button" className="chip" aria-pressed={selected} onClick={onClick}>
-      {selected ? <IconCheck size={14} stroke={2} aria-hidden /> : icon}
+      {icon}
       {children}
     </button>
   )

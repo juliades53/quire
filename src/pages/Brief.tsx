@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { IconArrowRight, IconCoin, IconHeart, IconMail, IconPlus } from '@tabler/icons-react'
 import { ActionBar, PageHead, Shell } from '../components/Shell'
@@ -33,6 +33,16 @@ function BriefForm() {
   const custom = !book.audienceIdeas.includes(draft.audience)
   const [other, setOther] = useState(custom)
   const [story, setStory] = useState(Boolean(draft.angle))
+  const otherRef = useRef<HTMLDivElement>(null)
+  const firstRender = useRef(true)
+
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false
+      return
+    }
+    if (other) otherRef.current?.querySelector('input')?.focus({ preventScroll: true })
+  }, [other])
 
   const setPurpose = (purpose: Purpose) => update({ purpose, gate: purpose === 'list', outline: defaultOutline(draft.bookId, purpose) })
 
@@ -76,15 +86,17 @@ function BriefForm() {
               <Chip
                 selected={other}
                 onClick={() => {
+                  if (other) return
                   setOther(true)
                   update({ audience: '' })
+                  setErrors({ ...errors, audience: undefined })
                 }}
               >
                 Someone else
               </Chip>
             </div>
-            {other && (
-              <div className="group__more">
+            <div ref={otherRef} className={`reveal ${other ? 'reveal--open' : ''}`} inert={!other}>
+              <div className="reveal__inner">
                 <Field
                   label="Describe your readers"
                   value={draft.audience}
@@ -94,11 +106,10 @@ function BriefForm() {
                   }}
                   placeholder="New managers in tech startups"
                   maxLength={120}
-                  autoFocus
                   error={errors.audience}
                 />
               </div>
-            )}
+            </div>
           </div>
 
           <div className="group">
