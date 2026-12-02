@@ -187,7 +187,7 @@ function OutlineEditor() {
           </Card>
         </aside>
       </div>
-      <ActionBar note="About 90 seconds to write.">
+      <ActionBar note="About a minute to write.">
         <Button variant="ghost" iconLeft={<IconArrowLeft size={16} />} onClick={() => navigate('/title')}>
           Back
         </Button>

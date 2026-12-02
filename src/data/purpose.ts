@@ -19,6 +19,6 @@ export const purposeInfo: Record<Purpose, { label: string; short: string; gets: 
 }
 
 export function bookSize(chapters: number) {
-  const pages = Math.round(chapters * 4.5 + 4)
-  return { pages, minutes: Math.round(pages * 0.9) }
+  const pages = Math.round(chapters * 1.5 + 3)
+  return { pages, minutes: Math.max(5, Math.round(chapters * 1.3)) }
 }
