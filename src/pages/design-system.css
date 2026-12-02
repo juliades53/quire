@@ -1,0 +1,209 @@
+.ds-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid var(--rule);
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  z-index: 5;
+}
+
+.ds-layout {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--space-7);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-6);
+}
+
+.ds-nav {
+  position: sticky;
+  top: 88px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.ds-nav a {
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.ds-nav a:hover {
+  color: var(--ink);
+}
+
+.ds-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  padding-bottom: var(--space-9);
+}
+
+.ds-section {
+  scroll-margin-top: 88px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.ds-intro {
+  max-width: 640px;
+}
+
+.ds-principles,
+.ds-families,
+.ds-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.ds-families {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ds-principles .t-eyebrow {
+  margin-bottom: var(--space-2);
+}
+
+.ds-color-group {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--rule);
+}
+
+.ds-color-group__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ds-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: var(--space-4);
+}
+
+.ds-swatch {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ds-swatch__chip {
+  height: 64px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(31, 27, 22, 0.08);
+  margin-bottom: var(--space-2);
+}
+
+.ds-family__sample {
+  font-size: 64px;
+  line-height: 1;
+  font-weight: 500;
+  margin-bottom: var(--space-4);
+}
+
+.ds-scale {
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-scale__row {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: baseline;
+  padding: var(--space-4) 0;
+  border-top: 1px solid var(--rule);
+}
+
+.ds-spacing {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ds-spacing__row {
+  display: grid;
+  grid-template-columns: 100px auto 1fr;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.ds-spacing__bar {
+  height: 12px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.ds-radius {
+  display: flex;
+  gap: var(--space-5);
+}
+
+.ds-radius__box {
+  width: 140px;
+  height: 96px;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule-strong);
+  display: flex;
+  align-items: flex-end;
+  padding: var(--space-3);
+}
+
+.ds-radius__book {
+  background: var(--page);
+  border-color: var(--rule);
+  border-radius: 2px 6px 6px 2px;
+  box-shadow: var(--shadow-book);
+  width: 96px;
+  height: 128px;
+}
+
+.ds-specimen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--rule);
+}
+
+.ds-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.ds-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.ds-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.ds-covers {
+  display: grid;
+  grid-template-columns: 140px repeat(3, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-5);
+  align-items: start;
+}
+
+.ds-covers__label {
+  padding-top: var(--space-2);
+}
