@@ -171,7 +171,12 @@ function ReviewBook() {
               Previous
             </Button>
             <span className="t-small t-muted">
-              Page {pageIndex + 1} of {pages.length}
+              {(() => {
+                const cur = pages[pageIndex]
+                if (!cur) return ''
+                if (cur.kind === 'chapter') return `Chapter ${cur.index + 1} of ${chapters.length}`
+                return cur.kind === 'end' ? 'Last page' : 'Cover'
+              })()}
             </span>
             <Button variant="ghost" size="sm" iconRight={<IconArrowRight size={16} />} disabled={pageIndex >= pages.length - 1} onClick={() => go(1)}>
               Next
