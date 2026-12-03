@@ -10,6 +10,7 @@ import Review from './pages/Review'
 import Finish from './pages/Finish'
 import Reader from './pages/Reader'
 import Print from './pages/Print'
+import Fresh from './pages/Fresh'
 
 export default function App() {
   return (
@@ -25,6 +26,7 @@ export default function App() {
           <Route path="/finish" element={<Finish />} />
           <Route path="/read/:slug" element={<Reader />} />
           <Route path="/print" element={<Print />} />
+          <Route path="/new" element={<Fresh />} />
           <Route path="/design-system" element={<DesignSystem />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
