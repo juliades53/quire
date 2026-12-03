@@ -61,13 +61,6 @@ function FinishBook() {
         { id: 'pdf', label: 'Download PDF' },
         { id: 'epub', label: 'EPUB' },
       ]
-  const leadText =
-    draft.purpose === 'list'
-      ? 'Publish the link and readers leave their email to open it. You can also download a copy.'
-      : isSell
-        ? 'Download the EPUB for stores, or share a free reading link as a preview.'
-        : 'Download it to print or keep, or send family a private reading link.'
-
   const coverSvg = () => coverRef.current?.querySelector('svg') ?? null
 
   const run = async (what: Exclude<Pending, null>, authed = draft.signedIn) => {
@@ -128,7 +121,6 @@ function FinishBook() {
         <div className="finish__body">
           <div className="page-head">
             <h1 className="t-h1">Your book is ready</h1>
-            <p className="page-head__lead">{leadText}</p>
           </div>
 
           {error && (
@@ -139,7 +131,6 @@ function FinishBook() {
 
           <section className="finish__section">
             <h2 className="t-h3">Download</h2>
-            <p className="t-small t-secondary">{isSell ? 'EPUB is what Kindle and Apple Books ask for. PDF works everywhere else.' : 'PDF opens on any device and prints well. EPUB is for e-readers.'}</p>
             <div className="row">
               {formats.map((f, i) => (
                 <Button
@@ -155,15 +146,15 @@ function FinishBook() {
                 </Button>
               ))}
             </div>
-            <p className="hint">{draft.signedIn ? 'PDF opens the print dialog: choose Save as PDF.' : "Free. We'll ask you to sign in first, so you can come back and edit the book."}</p>
+            <p className="hint">{draft.signedIn ? (isSell ? 'EPUB is what Kindle and Apple Books ask for.' : 'PDF opens the print dialog: choose Save as PDF.') : "Free. You'll sign in first, so the book is saved."}</p>
           </section>
 
           <section className="finish__section">
             <h2 className="t-h3">Share a reading link</h2>
-            <p className="t-small t-secondary">A clean page anyone can read on a phone or laptop. Update the book any time, the link stays the same.</p>
+            <p className="t-small t-secondary">A page anyone can open on a phone or laptop.</p>
             <Toggle
               label="Ask for an email before reading"
-              hint={draft.purpose === 'list' ? 'On for lead magnets. Readers leave their email to open the book.' : 'Turn on to collect emails from readers.'}
+              hint={draft.purpose === 'list' ? 'Readers leave their email to open the book.' : undefined}
               checked={draft.gate}
               onChange={(gate) => update({ gate })}
             />
@@ -213,7 +204,7 @@ function FinishBook() {
           {isSell && (
             <section className="finish__section">
               <h2 className="t-h3">Store kit</h2>
-              <p className="t-small t-secondary">What Gumroad, Amazon and Apple Books ask for when you list the book.</p>
+              <p className="t-small t-secondary">For Amazon, Apple Books and Gumroad.</p>
               <p className="store-blurb">{book.storeBlurb}</p>
               <div className="row">
                 <Button iconLeft={copied === 'blurb' ? <IconCheck size={16} /> : <IconCopy size={16} />} onClick={() => copy(book.storeBlurb, 'blurb')}>
@@ -224,7 +215,7 @@ function FinishBook() {
                 </Button>
               </div>
               <p className="hint">
-                Selling on Amazon? Kindle Direct Publishing asks whether text or images were made by AI. If you rewrote the book yourself and only used AI to edit, you don't need to declare it.{' '}
+                Amazon asks if AI wrote the text. If you rewrote it yourself, you don&rsquo;t need to say so.{' '}
                 <a href="https://kdp.amazon.com/help/topic/G200672390" target="_blank" rel="noreferrer">
                   KDP guidelines
                 </a>
