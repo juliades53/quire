@@ -104,7 +104,6 @@ function TitleForm() {
               </button>
             )}
           </div>
-          <p className="hint">Colours and drawing come from your topic. The cover updates as you type.</p>
           <CoverUpload />
         </div>
       </div>
