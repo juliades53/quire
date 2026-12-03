@@ -51,9 +51,7 @@ h4,
 .field__label,
 .page-head__lead,
 .btn,
-.chip,
-.message,
-.dialog p {
+.chip {
   text-wrap: balance;
 }
 
