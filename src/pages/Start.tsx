@@ -5,14 +5,14 @@ import { Shell } from '../components/Shell'
 import { Button, Chip, Dialog } from '../components/ui'
 import { Cover } from '../components/Cover'
 import { sampleBooks } from '../data/themes'
-import { checkIdea } from '../data/books'
+import { checkIdea, matchBook } from '../data/books'
 import { useDraft } from '../state/draft'
 import './start.css'
 
 const examples = [
-  { label: 'Morning routine for parents', idea: 'A calm morning routine for busy parents' },
-  { label: 'Pricing for freelancers', idea: 'How new freelancers can set their rates' },
-  { label: 'Family recipes', idea: "Our family recipes from Nana's kitchen" },
+  { id: 'morning', label: 'Morning routine for parents', idea: 'A calm morning routine for busy parents', kind: 'Lead magnet for a coach' },
+  { id: 'pricing', label: 'Pricing for freelancers', idea: 'How new freelancers can set their rates', kind: 'A guide to sell' },
+  { id: 'kitchen', label: 'Family recipes', idea: "Our family recipes from Nana's kitchen", kind: 'A gift for the family' },
 ]
 
 export default function Start() {
@@ -21,11 +21,17 @@ export default function Start() {
   const [idea, setIdea] = useState('')
   const [error, setError] = useState('')
   const [replace, setReplace] = useState<string | null>(null)
+  const [far, setFar] = useState<string | null>(null)
   const hasDraft = Boolean(draft.idea)
 
   const begin = (value: string) => {
     startFromIdea(value.trim())
     navigate('/brief')
+  }
+
+  const proceed = (value: string) => {
+    if (hasDraft) setReplace(value)
+    else begin(value)
   }
 
   const submit = (value: string) => {
@@ -34,8 +40,11 @@ export default function Start() {
       setError(check.message)
       return
     }
-    if (hasDraft) setReplace(value)
-    else begin(value)
+    if (!matchBook(value).close) {
+      setFar(value.trim())
+      return
+    }
+    proceed(value)
   }
 
   const onSubmit = (e: FormEvent) => {
@@ -67,6 +76,7 @@ export default function Start() {
                 onChange={(e) => {
                   setIdea(e.target.value)
                   if (error) setError('')
+                  if (far) setFar(null)
                 }}
               />
               <Button variant="primary" size="lg" type="submit" iconRight={<IconArrowRight size={18} />}>
@@ -80,13 +90,38 @@ export default function Start() {
             )}
           </form>
 
-          <div className="idea__examples">
-            {examples.map((ex) => (
-              <Chip key={ex.label} onClick={() => submit(ex.idea)}>
-                {ex.label}
-              </Chip>
-            ))}
-          </div>
+          {far ? (
+            <div className="far" role="status">
+              <p className="far__text">
+                In this prototype the writing is simulated, so Quire can&rsquo;t write about &ldquo;{far}&rdquo; yet. Pick one of the sample books to see the whole flow:
+              </p>
+              <div className="far__books">
+                {examples.map((ex) => {
+                  const b = sampleBooks.find((x) => x.id === ex.id)!
+                  return (
+                    <button key={ex.id} type="button" className="far__book" onClick={() => proceed(ex.idea)}>
+                      <Cover title={b.title} subtitle={b.subtitle} author={b.author} theme={b.theme} direction="motif" width={36} />
+                      <span className="far__meta">
+                        <span className="far__title">{b.title}</span>
+                        <span className="far__kind">{ex.kind}</span>
+                      </span>
+                    </button>
+                  )
+                })}
+              </div>
+              <button type="button" className="far__anyway" onClick={() => proceed(far)}>
+                Continue with my idea anyway
+              </button>
+            </div>
+          ) : (
+            <div className="idea__examples">
+              {examples.map((ex) => (
+                <Chip key={ex.label} onClick={() => submit(ex.idea)}>
+                  {ex.label}
+                </Chip>
+              ))}
+            </div>
+          )}
 
           <ol className="how">
             <li>

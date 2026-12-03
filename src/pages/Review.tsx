@@ -16,6 +16,7 @@ import { ActionBar, Shell } from '../components/Shell'
 import { Button, Card, Field } from '../components/ui'
 import { Cover, coverDirections } from '../components/Cover'
 import { BlockView } from '../components/BookBlocks'
+import { CoverUpload } from '../components/CoverUpload'
 import { books } from '../data/books'
 import { buildBook, closingLine, intentFromText, previousBlocks, rewriteSection } from '../data/assemble'
 import type { Block, RewriteIntent, Section } from '../data/types'
@@ -179,7 +180,7 @@ function ReviewBook() {
           {view.kind === 'cover' && (
             <div className="review__cover">
               <button type="button" className={`review__cover-btn ${sel?.kind === 'cover' ? 'is-selected' : ''}`} onClick={() => setSel({ kind: 'cover' })} aria-label="Edit cover">
-                <Cover title={draft.title} subtitle={draft.subtitle} author={draft.author} theme={book.theme} direction={draft.direction} width={340} />
+                <Cover title={draft.title} subtitle={draft.subtitle} author={draft.author} theme={book.theme} direction={draft.direction} image={draft.coverImage} width={340} />
               </button>
               <p className="hint">Click the cover to change its style or title.</p>
             </div>
@@ -307,7 +308,14 @@ function ReviewBook() {
                       <span>{d.name}</span>
                     </button>
                   ))}
+                  {draft.coverImage && (
+                    <button type="button" className={`panel-cover ${draft.direction === 'own' ? 'panel-cover--on' : ''}`} aria-pressed={draft.direction === 'own'} onClick={() => update({ direction: 'own' })}>
+                      <Cover title={draft.title} author={draft.author} theme={book.theme} direction="own" image={draft.coverImage} width="100%" />
+                      <span>Your own</span>
+                    </button>
+                  )}
                 </div>
+                <CoverUpload compact />
                 <Field label="Title" value={draft.title} maxLength={60} onChange={(v) => update({ title: v })} error={draft.title.trim() ? undefined : 'The book needs a title.'} />
                 <Field label="Subtitle" optional value={draft.subtitle} maxLength={70} onChange={(v) => update({ subtitle: v })} />
               </div>

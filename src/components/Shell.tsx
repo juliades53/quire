@@ -82,7 +82,7 @@ function PrototypeNote() {
           <div className="t-h3">About this prototype</div>
           <p className="t-small t-secondary">Made by Julia Kryshyna for the Contrast UX design task. What is simulated:</p>
           <ul>
-            <li>AI writing: three sample books, matched to your idea. Some chapters are summaries.</li>
+            <li>AI writing: three sample books, written in full. Chapters you add yourself show a note.</li>
             <li>Sign-in and publishing: no real account or server.</li>
             <li>Chapter 4 fails once per session to show the error state.</li>
             <li>On the writing screen, Skip the wait jumps to the end.</li>

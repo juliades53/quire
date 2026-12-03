@@ -18,7 +18,7 @@ export function BookSoFar({ chapters }: { chapters?: number }) {
   return (
     <aside className="so-far aside-sticky" aria-label="Your book so far">
       <div className="t-eyebrow">Your book so far</div>
-      <Cover title={draft.title || 'Untitled'} subtitle={draft.subtitle} author={draft.author || 'Your name'} theme={book.theme} direction={draft.direction} width={168} />
+      <Cover title={draft.title || 'Untitled'} subtitle={draft.subtitle} author={draft.author || 'Your name'} theme={book.theme} direction={draft.direction} image={draft.coverImage} width={168} />
       <dl className="so-far__list">
         {rows.map(([k, v]) => (
           <div key={k} className="so-far__row">

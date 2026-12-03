@@ -209,10 +209,37 @@ export const morningChapters: ChapterDef[] = [
     id: 'm7',
     title: 'Mornings with other people',
     summary: 'Partners, kids and housemates. How to keep ten minutes when the house wakes up with you.',
+    sections: [
+      {
+        id: 'm7s1',
+        heading: 'Say it out loud',
+        blocks: [
+          { type: 'p', text: 'Ten quiet minutes are easier to keep when the people you live with know about them. Tell your partner or housemates what you are trying, and ask for the same ten minutes every day, not for silence all morning.' },
+          { type: 'p', text: 'With small children, move the ten minutes, not the habit. Five minutes before they wake and five after breakfast still count.' },
+        ],
+      },
+      {
+        id: 'm7s2',
+        heading: 'Invite them in',
+        blocks: [
+          { type: 'p', text: 'Some families end up sharing the routine: water, light and one line each in the same notebook. It does not have to be private to be yours.' },
+        ],
+      },
+    ],
   },
   {
     id: 'm8',
     title: 'Beyond the first ten minutes',
     summary: 'Once the habit holds: adding movement, reading or a walk without losing what works.',
+    sections: [
+      {
+        id: 'm8s1',
+        heading: 'Add one thing at a time',
+        blocks: [
+          { type: 'p', text: 'When the ten minutes have held for three weeks, you can grow them. Add one thing only: a short walk, five pages of a book or a few stretches. Keep it for two weeks before you add anything else.' },
+          { type: 'p', text: 'If the new part starts to feel heavy, drop it and keep the original ten minutes. The point was never a perfect morning, only one that starts on your terms.' },
+        ],
+      },
+    ],
   },
 ]

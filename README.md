@@ -14,14 +14,14 @@ Three phases in the header: Plan, Write, Share.
 
 1. **Start**: one line about the book. A one-word or unclear idea gets a friendly hint, not an error.
 2. **Brief**: who it is for, what it is for (grow my list, sell it, just for me), voice, and an optional story only you know. On the right, "Your book so far" shows the cover and your answers.
-3. **Title and cover**: title ideas, author name, three cover directions drawn live from the topic.
+3. **Title and cover**: title ideas, author name, three cover directions drawn live from the topic, or your own cover image.
 4. **Outline**: rename, reorder, add or remove chapters before anything is written.
 5. **Write**: the book is built in front of you. The cover prints first, then chapters are written onto a real page, with named stages, a counter and time left. Finished chapters can be read while the rest is written. Chapter 4 fails once per session to show how errors recover.
 6. **Review**: pick a section and edit the text yourself, or let AI rewrite it (shorter, simpler, add an example, more like me, or your own words). Show before, undo.
 7. **Share**: one main action that depends on the goal (publish a link, download EPUB or PDF), an email gate for lead magnets, and a store kit for books that will be sold.
 8. **Reader page**: what someone sees when they open the link.
 
-AI output is simulated with three prepared books. Your idea is matched to the closest one by keywords. The "Prototype" badge in the header lists everything that is simulated. PDF, EPUB and the cover image are real files.
+AI output is simulated with three prepared books, written in full. Your idea is matched to the closest one by keywords; if it doesn't match any of them, Quire says so and lets you pick a sample instead of quietly showing the wrong book. The "Prototype" badge in the header lists everything that is simulated. PDF, EPUB and the cover image are real files.
 
 ## Key decisions
 
@@ -29,6 +29,7 @@ AI output is simulated with three prepared books. Your idea is matched to the cl
 - **Two places to steer.** The outline before writing (cheap to change) and the review after (small, safe edits). No full editor: reviews of other tools say it gets in beginners' way.
 - **No sign-up wall.** Everything works without an account. Sign-in comes only at download or publish, when the book is already yours. The book is saved in the browser, so nothing is lost.
 - **The ending depends on the goal.** A lead magnet gets a reading link with an email gate. A book to sell gets EPUB, a store kit and a note on Amazon's AI disclosure rules. A personal book gets a PDF to print.
+- **Your own cover is welcome too.** Some authors already paid a designer, and businesses have a brand. They can upload an image; it is cropped to 2:3 and used everywhere, including PDF and EPUB. Our designed covers stay the default.
 - **Covers are designed, not pasted.** Every cover is drawn in code (SVG): the topic sets the palette and the drawing, the direction sets the composition. No AI images, because generated art dropped into a layout is what makes AI books look cheap.
 - **Paper, not screen.** Warm paper, warm ink and one blue-ink accent, like an editor's pen, only for the main action, progress and the current step. Schibsted Grotesk runs the interface; Newsreader sets the book, the covers, page titles and the wordmark.
 - **What I cut:** import from blogs or PDFs, a full editor, images inside chapters, DOCX, flipbooks, analytics, other languages, pricing. Details in [docs/research.md](docs/research.md).

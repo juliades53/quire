@@ -15,7 +15,7 @@ function placeholderSections(item: OutlineItem, draft: Draft): Section[] {
       id: `${item.id}-s1`,
       blocks: [
         { type: 'p', text: summary },
-        { type: 'tip', title: 'Prototype note', text: 'In this prototype the AI is simulated, so only some chapters are written out in full. In the real product this chapter would be written from its title and summary, like the others.' },
+        { type: 'tip', title: 'Prototype note', text: 'You added this chapter yourself. In the real product AI writes it from the title and summary above. In this prototype only the sample chapters are written out.' },
       ],
     },
   ]

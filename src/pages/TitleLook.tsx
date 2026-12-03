@@ -4,6 +4,7 @@ import { IconArrowLeft, IconArrowRight, IconCheck, IconRefresh } from '@tabler/i
 import { ActionBar, PageHead, Shell } from '../components/Shell'
 import { Button, Chip, Field } from '../components/ui'
 import { Cover, coverDirections } from '../components/Cover'
+import { CoverUpload } from '../components/CoverUpload'
 import { books } from '../data/books'
 import { useDraft } from '../state/draft'
 import { RequireDraft } from './guards'
@@ -76,7 +77,7 @@ function TitleForm() {
 
         <div className="group">
           <div className="label">Cover</div>
-          <div className="cover-picker" role="radiogroup" aria-label="Cover style">
+          <div className={`cover-picker ${draft.coverImage ? 'cover-picker--4' : ''}`} role="radiogroup" aria-label="Cover style">
             {coverDirections.map((d) => {
               const selected = draft.direction === d.id
               return (
@@ -91,8 +92,20 @@ function TitleForm() {
                 </button>
               )
             })}
+            {draft.coverImage && (
+              <button type="button" role="radio" aria-checked={draft.direction === 'own'} className={`cover-option ${draft.direction === 'own' ? 'cover-option--on' : ''}`} onClick={() => update({ direction: 'own' })}>
+                <span className="cover-option__art">
+                  <Cover title={draft.title || 'Untitled'} author={draft.author || 'Your name'} theme={book.theme} direction="own" image={draft.coverImage} width="100%" />
+                </span>
+                <span className="cover-option__name">
+                  {draft.direction === 'own' && <IconCheck size={16} stroke={2.5} aria-hidden />}
+                  Your own
+                </span>
+              </button>
+            )}
           </div>
           <p className="hint">Colours and drawing come from your topic. The cover updates as you type.</p>
+          <CoverUpload />
         </div>
       </div>
 

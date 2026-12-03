@@ -12,7 +12,7 @@ export type CoverTheme = {
   ink: string
 }
 
-export type CoverDirection = 'type' | 'motif' | 'cloth'
+export type CoverDirection = 'type' | 'motif' | 'cloth' | 'own'
 
 export type CoverProps = {
   title: string
@@ -20,10 +20,11 @@ export type CoverProps = {
   author: string
   theme: CoverTheme
   direction: CoverDirection
+  image?: string
   width?: number | string
 }
 
-export const coverDirections: { id: CoverDirection; name: string; note: string }[] = [
+export const coverDirections: { id: Exclude<CoverDirection, 'own'>; name: string; note: string }[] = [
   { id: 'type', name: 'Bold type', note: 'The title is the picture' },
   { id: 'motif', name: 'Illustrated', note: 'A drawing from your topic' },
   { id: 'cloth', name: 'Classic cloth', note: 'Pattern and a printed label' },
@@ -451,9 +452,14 @@ export function Cover(props: CoverProps) {
     <div className="cover" style={{ width }}>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Cover: ${title} by ${author}`} className="cover__svg">
         {direction === 'type' && <TypeCover {...props} uid={uid} />}
-        {direction === 'motif' && <MotifCover {...props} uid={uid} />}
+        {(direction === 'motif' || (direction === 'own' && !props.image)) && <MotifCover {...props} uid={uid} />}
+        {direction === 'own' && props.image && <image href={props.image} x={0} y={0} width={W} height={H} preserveAspectRatio="xMidYMid slice" />}
         {direction === 'cloth' && <ClothCover {...props} uid={uid} />}
       </svg>
     </div>
   )
+}
+
+export function directionName(id: CoverDirection) {
+  return id === 'own' ? 'your own cover' : (coverDirections.find((d) => d.id === id)?.name ?? '').toLowerCase()
 }

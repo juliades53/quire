@@ -155,3 +155,5 @@ Double boxes mark the two places where the user steers the book. Everything befo
 - **Edit it yourself.** It felt wrong that you could only ask AI to change your own book, so direct text editing sits next to the AI options.
 - **One main action on the last screen,** chosen by the goal from the brief.
 - **Three phases instead of six steps** in the header.
+- **Your own cover.** Authors who sell often have a cover from a designer, and businesses have a brand, so an uploaded image can replace the designed cover.
+- **Honest about simulation.** When an idea doesn't match any sample book, Quire says so and offers the samples, instead of quietly showing a book about something else.

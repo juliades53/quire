@@ -189,3 +189,77 @@
   font-size: var(--text-sm);
   color: var(--ink-3);
 }
+
+.far {
+  margin-top: var(--space-3);
+  padding: var(--space-4) var(--space-5) var(--space-4);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  background: var(--paper-raised);
+}
+
+.far__text {
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+
+.far__books {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: var(--space-3) calc(-1 * var(--space-2)) 0;
+}
+
+.far__book {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+}
+
+.far__book:hover {
+  border-color: var(--rule-strong);
+  background: var(--page);
+}
+
+.far__book .cover {
+  flex: none;
+}
+
+.far__meta {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.far__title {
+  font-family: var(--font-book);
+  font-size: var(--text-md);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.far__kind {
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+
+.far__anyway {
+  margin-top: var(--space-3);
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}

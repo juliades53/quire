@@ -70,7 +70,7 @@ export default function Reader() {
 
       <section className="reader__hero" style={{ background: book.theme.bg, color: book.theme.onBg }}>
         <div className="reader__hero-inner">
-          <Cover title={draft.title} subtitle={draft.subtitle} author={draft.author} theme={book.theme} direction={draft.direction} width={240} />
+          <Cover title={draft.title} subtitle={draft.subtitle} author={draft.author} theme={book.theme} direction={draft.direction} image={draft.coverImage} width={240} />
           <div className="reader__hero-text">
             <h1 className="reader__title">{draft.title}</h1>
             {draft.subtitle && <p className="reader__subtitle">{draft.subtitle}</p>}

@@ -8,7 +8,7 @@ export const books: Record<BookId, SampleBook> = {
   morning: {
     id: 'morning',
     theme: themes.morning,
-    keywords: ['morning', 'routine', 'habit', 'habits', 'stress', 'sleep', 'calm', 'mindful', 'mindfulness', 'wellness', 'wellbeing', 'productivity', 'productive', 'burnout', 'focus', 'coach', 'coaching', 'health', 'healthy', 'meditation', 'energy', 'parent', 'parents', 'anxiety', 'self-care', 'yoga', 'fitness', 'mindset', 'balance', 'time', 'life', 'happiness', 'motivation', 'journal', 'therapy'],
+    keywords: ['morning', 'mornings', 'routine', 'routines', 'habit', 'habits', 'calm', 'mindful', 'mindfulness', 'wellbeing', 'burnout', 'self-care', 'meditation', 'journal', 'journaling', 'wake up', 'early riser', 'busy parents', 'overwhelm', 'slow down'],
     titleIdeas: [
       { title: 'The 10-Minute Morning', subtitle: 'A calmer start for busy people' },
       { title: 'Before the Inbox', subtitle: 'Ten quiet minutes that change your day' },
@@ -32,7 +32,7 @@ export const books: Record<BookId, SampleBook> = {
   pricing: {
     id: 'pricing',
     theme: themes.pricing,
-    keywords: ['price', 'prices', 'pricing', 'rate', 'rates', 'freelance', 'freelancer', 'freelancers', 'freelancing', 'business', 'client', 'clients', 'money', 'marketing', 'sell', 'selling', 'sales', 'career', 'startup', 'consulting', 'consultant', 'designer', 'designers', 'agency', 'income', 'hustle', 'brand', 'branding', 'entrepreneur', 'invoice', 'portfolio', 'small business', 'shop', 'etsy', 'leadership', 'negotiation', 'linkedin'],
+    keywords: ['price', 'prices', 'pricing', 'rate', 'rates', 'freelance', 'freelancer', 'freelancers', 'freelancing', 'clients', 'consulting', 'consultant', 'invoice', 'invoicing', 'charge', 'charging', 'quote', 'quotes', 'proposal', 'retainer', 'side hustle', 'solopreneur', 'self-employed'],
     titleIdeas: [
       { title: 'Price Like a Pro', subtitle: "A freelancer's guide to setting rates" },
       { title: 'Worth It', subtitle: 'How to charge what your work is worth' },
@@ -56,7 +56,7 @@ export const books: Record<BookId, SampleBook> = {
   kitchen: {
     id: 'kitchen',
     theme: themes.kitchen,
-    keywords: ['recipe', 'recipes', 'cook', 'cooking', 'cookbook', 'food', 'family', 'kitchen', 'bake', 'baking', 'grandma', 'grandmother', 'nana', 'mom', 'mother', 'memoir', 'memories', 'story', 'stories', 'travel', 'garden', 'gardening', 'wedding', 'kids', 'children', 'history', 'holiday', 'holidays', 'christmas', 'dinner', 'soup', 'cake', 'pet', 'dog', 'home', 'gift'],
+    keywords: ['recipe', 'recipes', 'cook', 'cooking', 'cookbook', 'food', 'kitchen', 'bake', 'baking', 'grandma', 'grandmother', 'nana', 'babcia', 'family recipes', 'dinner', 'soup', 'cake', 'pierogi', 'meals', 'dishes', 'holiday food', 'christmas dinner'],
     titleIdeas: [
       { title: "Sunday at Nana's", subtitle: 'Our family recipes' },
       { title: "Nana's Table", subtitle: 'Recipes and stories from our kitchen' },

@@ -590,3 +590,61 @@
 .proto__links a {
   color: var(--ink);
 }
+
+.cover-picker--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.upload {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: var(--space-2);
+}
+
+.upload__row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+}
+
+.upload__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px dashed var(--rule-strong);
+  border-radius: var(--radius-md);
+  background: transparent;
+  font-size: 15px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.upload__button:hover {
+  border-color: var(--ink-3);
+  background: var(--paper-raised);
+}
+
+.upload__hint {
+  font-size: var(--text-sm);
+  color: var(--ink-3);
+}
+
+.upload__remove {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.upload--compact .upload__hint {
+  display: none;
+}

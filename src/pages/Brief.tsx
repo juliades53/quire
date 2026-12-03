@@ -155,7 +155,7 @@ function BriefForm() {
             </button>
           )}
 
-          {draft.demoMatch === 'far' && <p className="hint">Prototype: AI is simulated, so you'll see the closest sample book.</p>}
+          {draft.demoMatch === 'far' && <p className="hint">Prototype: the writing is simulated, so the book you'll see is the closest sample.</p>}
         </div>
         <BookSoFar />
       </div>

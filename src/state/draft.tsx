@@ -17,6 +17,7 @@ export const emptyDraft: Draft = {
   subtitle: '',
   author: '',
   direction: 'motif',
+  coverImage: '',
   colorway: 0,
   outline: [],
   built: false,

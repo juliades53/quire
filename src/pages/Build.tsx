@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { IconArrowRight, IconPlayerTrackNext, IconRefresh } from '@tabler/icons-react'
 import { PageHead, Shell } from '../components/Shell'
 import { BuildRail, Button, Dialog, Message, type RailStage } from '../components/ui'
-import { Cover } from '../components/Cover'
+import { Cover, directionName } from '../components/Cover'
 import { StreamingSections, sectionWords } from '../components/BookBlocks'
 import { books } from '../data/books'
 import { buildBook } from '../data/assemble'
@@ -131,7 +131,7 @@ function Builder() {
 
   const stages: RailStage[] = [
     { title: 'Reading your brief', detail: `For ${draft.audience.toLowerCase()} · ${draft.tones.join(' and ').toLowerCase() || 'neutral'} voice`, state: step > 0 ? 'done' : 'active' },
-    { title: 'Designing the cover', detail: step > 1 ? `${book.theme.name}, ${draft.direction === 'motif' ? 'illustrated' : draft.direction === 'type' ? 'bold type' : 'classic cloth'}` : 'Palette and drawing from your topic', state: step > 1 ? 'done' : step === 1 ? 'active' : 'pending' },
+    { title: draft.direction === 'own' && draft.coverImage ? 'Placing your cover' : 'Designing the cover', detail: step > 1 ? (draft.direction === 'own' && draft.coverImage ? 'Your own image' : `${book.theme.name}, ${directionName(draft.direction)}`) : draft.direction === 'own' && draft.coverImage ? 'Your own image' : 'Palette and drawing from your topic', state: step > 1 ? 'done' : step === 1 ? 'active' : 'pending' },
     ...chapters.map((c, i): RailStage => {
       const state = i < currentChapter || step > 1 + chapters.length ? 'done' : i === currentChapter ? (failed ? 'error' : 'active') : 'pending'
       const detail =
@@ -162,7 +162,7 @@ function Builder() {
     : phase.kind === 'brief'
       ? 'Reading your brief'
       : phase.kind === 'cover'
-        ? 'Designing your cover'
+        ? (draft.direction === 'own' && draft.coverImage ? 'Placing your cover' : 'Designing your cover')
         : phase.kind === 'bind'
           ? 'Binding the book'
           : `Writing chapter ${currentChapter + 1} of ${chapters.length}`
@@ -209,10 +209,10 @@ function Builder() {
                 </div>
               ) : (
                 <div className={`cover-draw ${phase.kind === 'cover' ? 'cover-draw--on' : ''} ${draft.built && step === phases.length - 1 ? 'cover-draw--still' : ''}`}>
-                  <Cover title={draft.title} subtitle={draft.subtitle} author={draft.author} theme={book.theme} direction={draft.direction} width="100%" />
+                  <Cover title={draft.title} subtitle={draft.subtitle} author={draft.author} theme={book.theme} direction={draft.direction} image={draft.coverImage} width="100%" />
                 </div>
               )}
-              {phase.kind === 'cover' && <p className="build__cover-note">Drawing the cover from your topic…</p>}
+              {phase.kind === 'cover' && <p className="build__cover-note">{draft.direction === 'own' && draft.coverImage ? 'Placing your cover…' : 'Drawing the cover from your topic…'}</p>}
               {done && (
                 <div className="stack-3" style={{ marginTop: 'var(--space-5)' }}>
                   <Button variant="primary" size="lg" iconRight={<IconArrowRight size={18} />} onClick={() => navigate('/book')}>

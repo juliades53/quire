@@ -35,7 +35,7 @@ export default function Print() {
         </button>
       </div>
       <section className="print__cover">
-        <Cover title={draft.title} subtitle={draft.subtitle} author={draft.author} theme={book.theme} direction={draft.direction} width="100%" />
+        <Cover title={draft.title} subtitle={draft.subtitle} author={draft.author} theme={book.theme} direction={draft.direction} image={draft.coverImage} width="100%" />
       </section>
       <section className="print__page print__titlepage">
         <h1>{draft.title}</h1>

@@ -116,7 +116,7 @@ function FinishBook() {
       <div className="finish">
         <div className="finish__stage" ref={coverRef}>
           <div className="finish__cover">
-            <Cover title={draft.title} subtitle={draft.subtitle} author={draft.author} theme={book.theme} direction={draft.direction} width="100%" />
+            <Cover title={draft.title} subtitle={draft.subtitle} author={draft.author} theme={book.theme} direction={draft.direction} image={draft.coverImage} width="100%" />
           </div>
           <p className="finish__meta">
             {chapters.length} chapters · about {size.pages} pages
@@ -197,7 +197,7 @@ function FinishBook() {
               </div>
               <div className="social-card">
                 <div className="social-card__img" style={{ background: book.theme.bg }}>
-                  <Cover title={draft.title} subtitle={draft.subtitle} author={draft.author} theme={book.theme} direction={draft.direction} width={88} />
+                  <Cover title={draft.title} subtitle={draft.subtitle} author={draft.author} theme={book.theme} direction={draft.direction} image={draft.coverImage} width={88} />
                 </div>
                 <div className="social-card__text">
                   <div className="t-caption">{window.location.host}</div>
