@@ -8,7 +8,7 @@ export function BookSoFar({ chapters }: { chapters?: number }) {
   const book = books[draft.bookId]
   const rows: [string, string][] = [
     ['For', draft.audience || 'Not set yet'],
-    ['Goal', purposeInfo[draft.purpose].label],
+    ['Goal', purposeInfo[draft.purpose].short],
     ['Voice', draft.tones.join(', ') || 'Neutral'],
   ]
   if (chapters !== undefined) {
