@@ -112,7 +112,7 @@ function BriefForm() {
           </div>
 
           <div className="group">
-            <div className="label">What is it for?</div>
+            <div className="label">What is the goal?</div>
             <div className="purpose-grid">
               {(Object.keys(purposeInfo) as Purpose[]).map((p) => {
                 const on = draft.purpose === p

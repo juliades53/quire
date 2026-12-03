@@ -92,11 +92,11 @@
 }
 
 .sec:hover {
-  background: rgba(140, 47, 37, 0.04);
+  background: rgba(38, 63, 120, 0.035);
 }
 
 .sec--on {
-  background: rgba(140, 47, 37, 0.05);
+  background: rgba(38, 63, 120, 0.05);
   box-shadow: inset 3px 0 0 var(--accent);
 }
 
@@ -171,7 +171,7 @@
 }
 
 .sec--busy {
-  background: repeating-linear-gradient(90deg, rgba(140, 47, 37, 0.03) 0 40px, rgba(140, 47, 37, 0.07) 40px 80px);
+  background: repeating-linear-gradient(90deg, rgba(38, 63, 120, 0.03) 0 40px, rgba(38, 63, 120, 0.07) 40px 80px);
   background-size: 160px 100%;
   animation: shimmer 1s linear infinite;
 }

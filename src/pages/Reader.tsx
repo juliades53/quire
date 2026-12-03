@@ -81,7 +81,7 @@ export default function Reader() {
                   <IconLock size={16} aria-hidden /> Free to read. Leave your email to open the book.
                 </div>
                 <div className="gate__row">
-                  <Field label="Your email" value={email} onChange={(v) => { setEmail(v); if (error) setError('') }} placeholder="you@example.com" error={error} />
+                  <Field label="Your email" value={email} onChange={(v) => { setEmail(v); if (error) setError('') }} placeholder="you@example.com" error={error} type="email" autoComplete="email" />
                   <Button variant="primary" size="lg" type="submit" iconRight={<IconArrowRight size={18} />}>
                     Read the book
                   </Button>
@@ -96,6 +96,19 @@ export default function Reader() {
           </div>
         </div>
       </section>
+
+      {locked && (
+        <main className="reader__book">
+          <nav className="reader__toc reader__toc--locked">
+            <div className="t-eyebrow">Inside the book</div>
+            <ol>
+              {chapters.map((c) => (
+                <li key={c.item.id}>{c.item.title}</li>
+              ))}
+            </ol>
+          </nav>
+        </main>
+      )}
 
       {!locked && (
         <main className="reader__book">

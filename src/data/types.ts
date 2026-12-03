@@ -56,6 +56,7 @@ export type Draft = {
   author: string
   direction: CoverDirection
   coverImage: string
+  closing?: string
   colorway: number
   outline: OutlineItem[]
   built: boolean

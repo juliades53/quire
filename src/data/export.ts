@@ -64,7 +64,7 @@ export async function downloadEpub(draft: Draft, chapters: BuiltChapter[], closi
     'META-INF/container.xml',
     `<?xml version="1.0"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container"><rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/></rootfiles></container>`,
   )
-  const css = `body{font-family:Georgia,serif;line-height:1.6;margin:5%}h1{font-size:1.6em;margin:2em 0 1em}h3{font-size:1.15em;margin:1.6em 0 .6em}blockquote{margin:1.2em 0;padding-left:1em;border-left:2px solid #8c2f25;font-style:italic}aside{margin:1.2em 0;padding:.8em 1em;background:#f5f0e6}.eyebrow{font-family:sans-serif;font-size:.75em;letter-spacing:.08em;text-transform:uppercase;color:#8c2f25}`
+  const css = `body{font-family:Georgia,serif;line-height:1.6;margin:5%}h1{font-size:1.6em;margin:2em 0 1em}h3{font-size:1.15em;margin:1.6em 0 .6em}blockquote{margin:1.2em 0;padding-left:1em;border-left:2px solid #5a5046;font-style:italic}aside{margin:1.2em 0;padding:.8em 1em;background:#f5f0e6}.eyebrow{font-family:sans-serif;font-size:.75em;letter-spacing:.08em;text-transform:uppercase;color:#5a5046}`
   zip.file('OEBPS/style.css', css)
   const page = (title: string, body: string) =>
     `<?xml version="1.0" encoding="utf-8"?><!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en"><head><title>${esc(title)}</title><link rel="stylesheet" href="style.css"/></head><body>${body}</body></html>`

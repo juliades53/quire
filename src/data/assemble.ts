@@ -115,5 +115,5 @@ export function wordCount(blocks: Block[]) {
 }
 
 export function closingLine(draft: Draft) {
-  return books[draft.bookId].closing[draft.purpose]
+  return draft.closing ?? books[draft.bookId].closing[draft.purpose]
 }

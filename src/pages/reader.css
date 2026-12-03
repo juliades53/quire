@@ -182,3 +182,9 @@
     margin-top: 0;
   }
 }
+
+.reader__toc--locked {
+  border-bottom: 0;
+  margin-bottom: 0;
+  color: var(--ink-2);
+}

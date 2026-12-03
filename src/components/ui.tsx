@@ -50,6 +50,8 @@ type FieldProps = {
   multiline?: boolean
   maxLength?: number
   autoFocus?: boolean
+  type?: string
+  autoComplete?: string
 }
 
 export function Field({
@@ -63,9 +65,12 @@ export function Field({
   multiline,
   maxLength,
   autoFocus,
+  type,
+  autoComplete,
 }: FieldProps) {
   const id = useId()
   const describedBy = `${id}-foot`
+  const hasFoot = Boolean(hint || error || (maxLength && value.length > maxLength * 0.8))
   const common = {
     id,
     className: 'field__control',
@@ -74,7 +79,7 @@ export function Field({
     maxLength,
     autoFocus,
     'aria-invalid': Boolean(error) || undefined,
-    'aria-describedby': describedBy,
+    'aria-describedby': hasFoot ? describedBy : undefined,
   }
   return (
     <div className={`field ${error ? 'field--error' : ''}`}>
@@ -84,9 +89,9 @@ export function Field({
       {multiline ? (
         <textarea {...common} onChange={(e) => onChange(e.target.value)} />
       ) : (
-        <input {...common} onChange={(e) => onChange(e.target.value)} />
+        <input {...common} type={type} autoComplete={autoComplete} onChange={(e) => onChange(e.target.value)} />
       )}
-      {(hint || error || (maxLength && value.length > maxLength * 0.8)) && (
+      {hasFoot && (
         <div className="field__foot" id={describedBy}>
           <span className={error ? 'field__error' : undefined}>{error ?? hint}</span>
           {maxLength && value.length > maxLength * 0.8 && (

@@ -13,7 +13,7 @@ function phaseOf(step: number) {
   return 2
 }
 
-function Phases({ current }: { current: number }) {
+export function Phases({ current }: { current: number }) {
   return (
     <ol className="phases" aria-label="Progress">
       {phases.map((p, i) => {

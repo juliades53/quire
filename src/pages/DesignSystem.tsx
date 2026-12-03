@@ -1,6 +1,10 @@
 import { Fragment, useState, type ReactNode } from 'react'
-import { IconArrowRight, IconDownload, IconSparkles, IconMoodSmile, IconSchool, IconConfetti, IconHeart } from '@tabler/icons-react'
-import { BookPage, BuildRail, Button, Card, Chip, Dialog, Field, Logo, Message, Stepper, Toggle } from '../components/ui'
+import { IconArrowRight, IconDownload, IconSparkles } from '@tabler/icons-react'
+import { BookPage, BuildRail, Button, Card, Chip, Field, Logo, Message, Toggle } from '../components/ui'
+import { Phases } from '../components/Shell'
+import { SignInDialog } from '../components/SignIn'
+import { purposeInfo } from '../data/purpose'
+import type { Purpose } from '../data/types'
 import { Cover, coverDirections } from '../components/Cover'
 import { sampleBooks } from '../data/themes'
 import './design-system.css'
@@ -48,13 +52,13 @@ const colorGroups = [
 ]
 
 const uiScale = [
-  { cls: 't-display', label: 'Display · 44/1.05 · 600', sample: 'Turn an idea into a book' },
-  { cls: 't-h1', label: 'H1 · 32/1.1 · 600', sample: 'Who is this book for?' },
-  { cls: 't-h2', label: 'H2 · 24/1.1 · 600', sample: 'Pick a cover direction' },
-  { cls: 't-h3', label: 'H3 · 20/1.1 · 600', sample: 'Chapter outline' },
-  { cls: 't-body', label: 'Body · 16/1.55 · 400', sample: 'We will draft six chapters based on your brief. You can change any of them before we write.' },
-  { cls: 't-small', label: 'Small · 14/1.55 · 400', sample: 'About 28 pages · 25 min read' },
-  { cls: 't-eyebrow', label: 'Eyebrow · 12 · 600 · caps', sample: 'Step 2 of 6' },
+  { cls: 't-display', label: 'Display · Newsreader 44/1.02 · 500', sample: 'Turn an idea into a book' },
+  { cls: 't-h1', label: 'H1 · Newsreader 38/1.08 · 500', sample: 'Tell us about your book' },
+  { cls: 't-h2', label: 'H2 · 24/1.1 · 600', sample: 'Share a reading link' },
+  { cls: 't-h3', label: 'H3 · 18/1.1 · 600', sample: 'Make it yours' },
+  { cls: 't-body', label: 'Body · 16/1.55 · 400', sample: "Quire suggested these chapters from your brief. Change anything before it's written." },
+  { cls: 't-small', label: 'Small · 14/1.55 · 400', sample: '6 chapters · about 12 pages' },
+  { cls: 't-eyebrow', label: 'Eyebrow · 12 · 600 · caps', sample: 'Your book so far' },
 ]
 
 const spacing = [4, 8, 12, 16, 24, 32, 48, 64, 96]
@@ -86,7 +90,7 @@ export default function DesignSystem() {
   const [angle, setAngle] = useState('I lost 40 minutes every morning to my phone until I tried this.')
   const [gate, setGate] = useState(true)
   const [dialog, setDialog] = useState(false)
-  const [picked, setPicked] = useState(1)
+  const [picked, setPicked] = useState<Purpose>('sell')
   const toggleTone = (t: string) => setTones((prev) => (prev.includes(t) ? prev.filter((x) => x !== t) : [...prev, t]))
 
   return (
@@ -112,7 +116,7 @@ export default function DesignSystem() {
               </Card>
               <Card>
                 <div className="t-eyebrow">One accent</div>
-                <p className="t-small t-secondary">Oxblood marks the next step and progress. Everything else is ink and paper.</p>
+                <p className="t-small t-secondary">Editor's blue marks the main action, progress and the current step. Everything else is ink and paper.</p>
               </Card>
               <Card>
                 <div className="t-eyebrow">The book leads</div>
@@ -143,7 +147,7 @@ export default function DesignSystem() {
             ))}
           </Section>
 
-          <Section id="typography" title="Typography" intro="Two families with clear jobs. Schibsted Grotesk runs the interface. Newsreader sets the book: chapter text, titles inside pages and covers.">
+          <Section id="typography" title="Typography" intro="Two families with clear jobs. Schibsted Grotesk runs the interface. Newsreader sets the book: chapter text, covers, page titles and the wordmark.">
             <div className="ds-families">
               <Card>
                 <div className="ds-family__sample">Aa</div>
@@ -153,7 +157,7 @@ export default function DesignSystem() {
               <Card>
                 <div className="ds-family__sample" style={{ fontFamily: 'var(--font-book)' }}>Aa</div>
                 <div className="t-h3" style={{ fontFamily: 'var(--font-book)' }}>Newsreader</div>
-                <p className="t-small t-secondary">Book · 400, 600, italic</p>
+                <p className="t-small t-secondary">Book · 400, 500, 600, italic</p>
               </Card>
             </div>
             <div className="ds-scale">
@@ -166,7 +170,7 @@ export default function DesignSystem() {
             </div>
           </Section>
 
-          <Section id="spacing" title="Spacing, radius, elevation" intro="A 4px base. Controls use 6px corners, cards 10px. Only books cast a shadow; everything else sits flat on the paper.">
+          <Section id="spacing" title="Spacing, radius, elevation" intro="A 4px base. Controls use 8px corners, cards 12px. Only books cast a shadow; everything else sits flat on the paper.">
             <div className="ds-spacing">
               {spacing.map((s, i) => (
                 <div key={s} className="ds-spacing__row">
@@ -178,10 +182,10 @@ export default function DesignSystem() {
             </div>
             <div className="ds-radius">
               <div className="ds-radius__box" style={{ borderRadius: 'var(--radius-md)' }}>
-                <span className="t-caption">Control · 6px</span>
+                <span className="t-caption">Control · 8px</span>
               </div>
               <div className="ds-radius__box" style={{ borderRadius: 'var(--radius-lg)' }}>
-                <span className="t-caption">Card · 10px</span>
+                <span className="t-caption">Card · 12px</span>
               </div>
               <div className="ds-radius__box ds-radius__book">
                 <span className="t-caption">Book</span>
@@ -209,49 +213,44 @@ export default function DesignSystem() {
             <Specimen label="Field · default, with counter, error">
               <div className="ds-grid-2">
                 <Field label="Book title" value={title} onChange={setTitle} placeholder="The 10-Minute Morning" maxLength={80} hint="You can change it later." />
-                <Field label="Your angle" optional value={angle} onChange={setAngle} multiline hint="A story or tip only you know. We'll weave it in." />
+                <Field label="Your story" optional value={angle} onChange={setAngle} multiline hint="One moment or tip only you know. It opens chapter 1 so the book sounds like you." />
                 <Field label="What is your book about?" value="book" onChange={() => {}} error="Tell us a bit more, for example “a calm morning routine for busy parents”." />
               </div>
             </Specimen>
 
             <Specimen label="Chip · multi-select">
               <div className="ds-row">
-                {[
-                  ['Warm', <IconHeart size={14} key="h" />],
-                  ['Expert', <IconSchool size={14} key="s" />],
-                  ['Playful', <IconConfetti size={14} key="c" />],
-                  ['Calm', <IconMoodSmile size={14} key="m" />],
-                ].map(([label, icon]) => (
-                  <Chip key={label as string} icon={icon} selected={tones.includes(label as string)} onClick={() => toggleTone(label as string)}>
+                {['Warm', 'Expert', 'Playful', 'Calm', 'Direct'].map((label) => (
+                  <Chip key={label} selected={tones.includes(label)} onClick={() => toggleTone(label)}>
                     {label}
                   </Chip>
                 ))}
               </div>
             </Specimen>
 
-            <Specimen label="Card · selectable">
-              <div className="ds-grid-3">
-                {['Grow my list', 'Sell it', 'Just for me'].map((p, i) => (
-                  <Card key={p} selected={picked === i} onClick={() => setPicked(i)}>
-                    <div className="t-h3" style={{ marginBottom: 4 }}>{p}</div>
-                    <p className="t-small t-secondary">{['Share a link, collect emails.', 'EPUB and a store kit.', 'A PDF to print and share.'][i]}</p>
-                  </Card>
+            <Specimen label="Option card · single choice">
+              <div className="purpose-grid">
+                {(Object.keys(purposeInfo) as Purpose[]).map((p) => (
+                  <button key={p} type="button" className={`purpose ${picked === p ? 'purpose--on' : ''}`} aria-pressed={picked === p} onClick={() => setPicked(p)}>
+                    <span className="purpose__label">{purposeInfo[p].label}</span>
+                    <span className="purpose__note">{purposeInfo[p].short}</span>
+                  </button>
                 ))}
               </div>
             </Specimen>
 
-            <Specimen label="Stepper · flow progress">
-              <Stepper steps={['Idea', 'Brief', 'Title', 'Outline', 'Write', 'Share']} current={3} />
+            <Specimen label="Phases · progress in the header">
+              <Phases current={1} />
             </Specimen>
 
             <Specimen label="Build rail · live generation">
               <div style={{ maxWidth: 360 }}>
                 <BuildRail
                   stages={[
-                    { title: 'Cover designed', detail: 'Morning light, ink on cream', state: 'done' },
-                    { title: 'Chapter 1 of 6 · Why mornings feel rushed', detail: '1,240 words', state: 'done' },
-                    { title: 'Chapter 2 of 6 · The ten-minute rule', detail: 'Writing… about 20 seconds left', state: 'active' },
-                    { title: 'Chapter 3 of 6 · Your first week', state: 'pending' },
+                    { title: 'Designing the cover', detail: 'Morning light, illustrated', state: 'done' },
+                    { title: '1. Why mornings feel rushed', detail: '290 words', state: 'done' },
+                    { title: '2. The ten-minute rule', detail: 'Writing… 65%', state: 'active' },
+                    { title: '3. Phone last, not first', state: 'pending' },
                   ]}
                 />
               </div>
@@ -270,25 +269,13 @@ export default function DesignSystem() {
 
             <Specimen label="Toggle">
               <div style={{ maxWidth: 420 }}>
-                <Toggle label="Ask for an email before reading" hint="Readers leave their email to open the book. You see the list in your account." checked={gate} onChange={setGate} />
+                <Toggle label="Ask for an email before reading" hint="Readers leave their email to open the book." checked={gate} onChange={setGate} />
               </div>
             </Specimen>
 
             <Specimen label="Dialog · sign in">
               <Button onClick={() => setDialog(true)}>Open dialog</Button>
-              <Dialog open={dialog} onClose={() => setDialog(false)} title="Keep your book">
-                <p className="t-secondary" style={{ marginBottom: 'var(--space-5)' }}>
-                  Sign in to download and share it. Your book is already saved, nothing will be lost.
-                </p>
-                <div className="ds-stack">
-                  <Button variant="primary" size="lg" onClick={() => setDialog(false)}>
-                    Continue with Google
-                  </Button>
-                  <Button variant="secondary" size="lg" onClick={() => setDialog(false)}>
-                    Email me a sign-in link
-                  </Button>
-                </div>
-              </Dialog>
+              <SignInDialog open={dialog} onClose={() => setDialog(false)} onDone={() => setDialog(false)} title="Sign in to Quire" reason="Keep your books in one place and open them on any device." note="New here? The same buttons create a free account." />
             </Specimen>
           </Section>
 

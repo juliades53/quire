@@ -304,7 +304,8 @@ function ReviewBook() {
         <aside className="review__panel">
           {sel?.kind === 'cover' && (
             <Card>
-              <div className="stack-5">
+              <div className="stack-6">
+              <div className="stack-3">
                 <div className="t-h3">Cover</div>
                 <div className="panel-covers">
                   {coverDirections.map((d) => (
@@ -321,8 +322,11 @@ function ReviewBook() {
                   )}
                 </div>
                 <CoverUpload compact />
+              </div>
+              <div className="stack-4">
                 <Field label="Title" value={draft.title} maxLength={60} onChange={(v) => update({ title: v })} error={draft.title.trim() ? undefined : 'The book needs a title.'} />
                 <Field label="Subtitle" optional value={draft.subtitle} maxLength={70} onChange={(v) => update({ subtitle: v })} />
+              </div>
               </div>
             </Card>
           )}
@@ -385,7 +389,18 @@ function ReviewBook() {
               </div>
             </div>
           )}
-          {!sel && (
+          {!sel && view.kind === 'end' && (
+            <Card>
+              <div className="stack-4">
+                <div className="stack-1">
+                  <div className="t-h3">Last page</div>
+                  <p className="t-small t-secondary">Readers see this after the last chapter. Tell them what to do next.</p>
+                </div>
+                <Field label="Closing note" multiline value={closingLine(draft)} maxLength={240} onChange={(v) => update({ closing: v })} />
+              </div>
+            </Card>
+          )}
+          {!sel && view.kind !== 'end' && (
             <Card>
               <div className="stack-3">
                 <div className="t-h3">Make it yours</div>

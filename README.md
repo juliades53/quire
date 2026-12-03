@@ -13,11 +13,11 @@ Best path for a first look: on the start screen pick **Morning routine for paren
 Three phases in the header: Plan, Write, Share.
 
 1. **Start**: one line about the book. A one-word or unclear idea gets a friendly hint, not an error.
-2. **Brief**: who it is for, what it is for (grow my list, sell it, just for me), voice, and an optional story only you know. On the right, "Your book so far" shows the cover and your answers.
+2. **Brief**: who it is for, the goal (grow my list, sell it, just for me), voice, and an optional story only you know. On the right, "Your book so far" shows the cover and your answers.
 3. **Title and cover**: title ideas, author name, three cover directions drawn live from the topic, or your own cover image.
 4. **Outline**: rename, reorder, add or remove chapters before anything is written.
 5. **Write**: the book is built in front of you. The cover prints first, then chapters are written onto a real page, with named stages, a counter and time left. Finished chapters can be read while the rest is written. Chapter 4 fails once per session to show how errors recover.
-6. **Review**: pick a section and edit the text yourself, or let AI rewrite it (shorter, simpler, add an example, more like me, or your own words). Show before, undo.
+6. **Review**: pick a section and edit the text yourself, or let AI rewrite it (shorter, simpler, add an example, more like me, or your own words). Show before, undo. On the last page, write the closing note: what readers should do next.
 7. **Share**: one main action that depends on the goal (publish a link, download EPUB or PDF), an email gate for lead magnets, and a store kit for books that will be sold.
 8. **Reader page**: what someone sees when they open the link.
 
