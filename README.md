@@ -46,7 +46,14 @@ I worked with Claude through the whole task: research, product decisions, design
 
 **4. Building.** Claude Code wrote the React app and pushed it to GitHub; Vercel deploys every commit. Claude also ran the whole flow in a headless browser after each change and sent me screenshots, so broken states were caught before I saw them.
 
-**5. Review rounds.** This is where most of the design happened. I went through the prototype many times and gave feedback in rounds, and Claude fixed it. Then I asked Claude to review the whole product as a senior designer from a studio, and we fixed what came out of that too.
+**5. Review rounds and a quick test.** This is where most of the design happened. I showed the prototype to three people and went through it many times myself, then gave Claude feedback in rounds. Four changes came straight from the testers' questions:
+
+- "What if I already have a cover?" → you can now upload your own cover.
+- Six numbered steps felt like a lot → the header shows three phases: Plan, Write, Share.
+- "What does this dot mean?" next to a chapter → a pencil icon with a tooltip for chapters you changed.
+- "Why can I only read the first chapter?" after the book was written → the preview now scrolls through the whole book, and the chapter list jumps to each chapter.
+
+Then I asked Claude to review the whole product as a senior designer from a studio, and we fixed what came out of that too.
 
 ### Where AI sped things up
 
@@ -69,7 +76,7 @@ The product goal and metrics, what to cut, the sign-in moment, the name, the vis
 
 ### What I would do next
 
-Test the flow with 5 people from the target groups, connect real generation behind the same screens, and measure activation (share of people who reach a finished book) and time to the first book.
+A proper usability test with 5 people from each target group (my quick test was with three people), connect real generation behind the same screens, and measure activation (share of people who reach a finished book) and time to the first book.
 
 ## Run locally
 

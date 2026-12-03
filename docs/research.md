@@ -23,7 +23,7 @@ Four kinds of desk research in one day. AI helped me find and summarise sources;
 3. **Competitor scan.** 8 tools in three groups: AI book generators, design tools with ebook templates, and lead magnet builders.
 4. **Standards and UX research.** Amazon KDP formats, how lead magnets are shared, research on waiting and progress in AI products.
 
-Not done yet: interviews with 5 people from the target groups and a usability test of the prototype.
+Later, during the build, I showed the prototype to three people and changed the product based on their questions (see the last section). Not done yet: interviews and a proper usability test with people from each target group.
 
 ## Designrr teardown
 
@@ -154,6 +154,7 @@ Double boxes mark the two places where the user steers the book. Everything befo
 - **Honest length.** The plan said 20 to 35 pages. The simulated chapters are short, so the page count is calculated honestly: about 1.5 A5 pages per chapter plus 3.
 - **Edit it yourself.** It felt wrong that you could only ask AI to change your own book, so direct text editing sits next to the AI options.
 - **One main action on the last screen,** chosen by the goal from the brief.
+- **Quick test with three people.** Their questions led to four changes: uploading your own cover ("what if I already have one?"), three phases instead of six numbered steps, a pencil icon instead of an unexplained dot for changed chapters, and a preview that scrolls through the whole book instead of only chapter 1.
 - **Three phases instead of six steps** in the header.
 - **Your own cover.** Authors who sell often have a cover from a designer, and businesses have a brand, so an uploaded image can replace the designed cover.
 - **Honest about simulation.** When an idea doesn't match any sample book, Quire says so and offers the samples, instead of quietly showing a book about something else.
