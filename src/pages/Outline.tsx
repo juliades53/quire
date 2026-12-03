@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState, type TextareaHTMLAttributes } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { IconArrowLeft, IconGripVertical, IconPlus, IconSparkles, IconX } from '@tabler/icons-react'
+import { IconArrowBackUp, IconArrowLeft, IconGripVertical, IconPlus, IconSparkles, IconX } from '@tabler/icons-react'
 import { ActionBar, PageHead, Shell } from '../components/Shell'
 import { Button, Message } from '../components/ui'
 import { BookSoFar } from '../components/BookSoFar'
@@ -28,9 +28,13 @@ function OutlineEditor() {
   const [notice, setNotice] = useState('')
   const [dragId, setDragId] = useState<string | null>(null)
   const [removed, setRemoved] = useState<{ item: OutlineItem; index: number } | null>(null)
+  const [beforeReset, setBeforeReset] = useState<OutlineItem[] | null>(null)
   const listRef = useRef<HTMLOListElement>(null)
 
   const set = (next: OutlineItem[]) => update({ outline: next, built: false, edits: {} })
+  const shape = (list: OutlineItem[]) => JSON.stringify(list.map((i) => [i.title, i.summary]))
+  const changed = shape(items) !== shape(defaultOutline(draft.bookId, draft.purpose))
+  if (beforeReset && changed && shape(items) !== shape(beforeReset)) setBeforeReset(null)
 
   const edit = (id: string, patch: Partial<OutlineItem>) => set(items.map((i) => (i.id === id ? { ...i, ...patch } : i)))
 
@@ -152,9 +156,39 @@ function OutlineEditor() {
               Removed &ldquo;{removed.item.title || 'Untitled chapter'}&rdquo;.
             </Message>
           )}
-          <button type="button" className="add-link" style={{ color: 'var(--ink-3)' }} onClick={() => set(defaultOutline(draft.bookId, draft.purpose))}>
-            Reset to the suggested outline
-          </button>
+          {beforeReset ? (
+            <Message
+              tone="info"
+              action={
+                <Button
+                  size="sm"
+                  onClick={() => {
+                    set(beforeReset)
+                    setBeforeReset(null)
+                  }}
+                >
+                  Undo
+                </Button>
+              }
+            >
+              Back to the suggested chapters.
+            </Message>
+          ) : (
+            changed && (
+              <Button
+                variant="ghost"
+                size="sm"
+                iconLeft={<IconArrowBackUp size={16} />}
+                onClick={() => {
+                  setBeforeReset(items)
+                  setRemoved(null)
+                  set(defaultOutline(draft.bookId, draft.purpose))
+                }}
+              >
+                Reset to the suggested chapters
+              </Button>
+            )
+          )}
         </div>
 
         <BookSoFar chapters={items.length} />
