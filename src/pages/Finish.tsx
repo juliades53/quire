@@ -150,8 +150,10 @@ function FinishBook() {
           </section>
 
           <section className="finish__section">
-            <h2 className="t-h3">Share a reading link</h2>
-            <p className="t-small t-secondary">A page anyone can open on a phone or laptop.</p>
+            <div className="finish__head">
+              <h2 className="t-h3">Share a reading link</h2>
+              <p className="t-small t-secondary">A page anyone can open on a phone or laptop.</p>
+            </div>
             <Toggle
               label="Ask for an email before reading"
               hint={draft.purpose === 'list' ? 'Readers leave their email to open the book.' : undefined}
@@ -203,8 +205,10 @@ function FinishBook() {
 
           {isSell && (
             <section className="finish__section">
-              <h2 className="t-h3">Store kit</h2>
-              <p className="t-small t-secondary">For Amazon, Apple Books and Gumroad.</p>
+              <div className="finish__head">
+                <h2 className="t-h3">Store kit</h2>
+                <p className="t-small t-secondary">For Amazon, Apple Books and Gumroad.</p>
+              </div>
               <p className="store-blurb">{book.storeBlurb}</p>
               <div className="row">
                 <Button iconLeft={copied === 'blurb' ? <IconCheck size={16} /> : <IconCopy size={16} />} onClick={() => copy(book.storeBlurb, 'blurb')}>
