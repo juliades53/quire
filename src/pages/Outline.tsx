@@ -82,7 +82,7 @@ function OutlineEditor() {
 
   return (
     <Shell step={2}>
-      <PageHead title="Shape the chapters" lead="Change anything now, before it's written. Drag to reorder." />
+      <PageHead title="Shape the chapters" lead="Quire suggested these chapters from your brief. Change anything before it's written." />
       <div className="split">
         <div className="stack-5">
           {notice && (

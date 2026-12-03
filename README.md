@@ -76,7 +76,10 @@ The product goal and metrics, what to cut, the sign-in moment, the name, the vis
 
 ### What I would do next
 
-A proper usability test with 5 people from each target group (my quick test was with three people), connect real generation behind the same screens, and measure activation (share of people who reach a finished book) and time to the first book.
+- A proper usability test with 5 people from each target group (my quick test was with three people).
+- Connect real generation behind the same screens, and measure activation (share of people who reach a finished book) and time to the first book.
+- On the outline: "suggest another chapter" and "rewrite this summary" with AI.
+- Let people drag to reposition an uploaded cover that isn't 2:3.
 
 ## Run locally
 
