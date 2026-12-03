@@ -167,7 +167,7 @@ function FinishBook() {
                 </Button>
               </div>
             ) : (
-            <div className="stack-3 fade-in">
+            <div className="published fade-in">
               <div className="link-box">
                 <input className="link-box__input" readOnly value={link} aria-label="Reading link" onFocus={(e) => e.target.select()} />
                 <Button size="sm" iconLeft={copied === 'link' ? <IconCheck size={14} /> : <IconCopy size={14} />} onClick={() => copy(link, 'link')}>
@@ -188,6 +188,7 @@ function FinishBook() {
                   <IconExternalLink size={16} /> Open reader page
                 </a>
               </div>
+              <div className="published__preview">
               <div className="social-card">
                 <div className="social-card__img" style={{ background: book.theme.bg }}>
                   <Cover title={draft.title} subtitle={draft.subtitle} author={draft.author} theme={book.theme} direction={draft.direction} image={draft.coverImage} width={88} />
@@ -199,6 +200,7 @@ function FinishBook() {
                 </div>
               </div>
               <p className="hint">How the link looks when you post it.</p>
+              </div>
             </div>
             )}
           </section>

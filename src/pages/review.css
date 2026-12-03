@@ -403,3 +403,28 @@
   margin-top: 2px;
   color: var(--success);
 }
+
+.panel__block > .t-h3 {
+  margin-bottom: 4px;
+}
+
+.panel__or {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-3) 0 2px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.panel__or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
+}
+
+.panel {
+  gap: var(--space-4);
+}

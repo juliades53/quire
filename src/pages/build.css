@@ -273,3 +273,7 @@
   margin-top: var(--space-2);
   padding-left: 36px;
 }
+
+.build__viewing > span {
+  flex: 1;
+}

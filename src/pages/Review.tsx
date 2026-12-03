@@ -349,9 +349,7 @@ function ReviewBook() {
                 <Button iconLeft={<IconPencil size={16} />} disabled={Boolean(busy)} onClick={() => startEditing(selectedSection)}>
                   Edit the text yourself
                 </Button>
-              </div>
-              <div className="panel__block">
-                <div className="t-small" style={{ fontWeight: 600 }}>Or let AI rewrite it</div>
+                <div className="panel__or">or let AI rewrite it</div>
                 <div className="intent-grid">
                   {intents.map((it) => {
                     return (
